@@ -1,48 +1,28 @@
 /* ---- 💫 https://github.com/JaKooLit 💫 ---- */
 /* Main Config - For Keybinds generation */
 
-@import "~/.config/rofi/config.rasi"  
+@import "~/.config/rofi/config.rasi"
 
-
-/* ---- Mainbox ---- */
-mainbox {
-  orientation: vertical;
-  children: [ "inputbar", "listview" ];
+window {
+  width:                      1080px;
+  height:                     460px;
 }
 
 /* ---- Entry ---- */
 entry {
-  expand: true;
-  placeholder: " 󰌌  Search Keybinds";
+  expand:                     true;
+  placeholder:                " 󰌌  Search Keybinds";
 }
 
 /* ---- Listview ---- */
 listview {
-  columns: 2;
-  lines: 7;
-  fixed-height: false;
-  scrollbar: true;
-  spacing: 6px;
-  cycle: true;
-}
-
-window {
-  width: 90%;
-  height: inherit;
+  columns:                    1;
+  lines:                      8;
+  spacing:                    6px;
+  cycle:                      true;
 }
 
 /* ---- Elements ---- */
 element {
-  orientation: horizontal;
-}
-
-element-icon {
-  	size: 0%;
-}
-
-element-text {
-    horizontal-align: 0.0;
-    vertical-align: 0.5;
-    margin: 0px;
-    padding: 0px;
+  children:                   [ "element-text" ];
 }

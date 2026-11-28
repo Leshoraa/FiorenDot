@@ -1,5 +1,7 @@
 /* Project Launcher - Author: Fioren (@Leshoraa) */
 
+@import "~/.config/rofi/config.rasi"
+
 configuration {
     modi:                       "dmenu";
     show-icons:                 false;
@@ -11,112 +13,10 @@ configuration {
     kb-custom-1:                "Shift+Return";
 }
 
-@theme "~/.config/rofi/wallust/colors-rofi.rasi"
-
-* {
-    font:                       "JetBrainsMono Nerd Font 11";
-    selected:                   @color12;
-    active:                     @color11;
-    urgent:                     @color13;
-    text-selected:              @background;
-    text-color:                 @foreground;
-    border-color:               @selected;
-}
-
-window {
-    enabled:                    true;
-    fullscreen:                 false;
-    transparency:               "real";
-    cursor:                     "default";
-    spacing:                    0px;
-    border:                     2px;
-    border-radius:              14px;
-    border-color:               @selected;
-    location:                   center;
-    anchor:                     center;
-    width:                      600px;
-    background-color:           rgba(15, 15, 23, 0.90);
-}
-
-mainbox {
-    enabled:                    true;
-    orientation:                vertical;
-    spacing:                    10px;
-    padding:                    16px;
-    background-color:           transparent;
-    children:                   [ "inputbar", "listview" ];
-}
-
-inputbar {
-    enabled:                    true;
-    spacing:                    10px;
-    padding:                    10px 14px;
-    border:                     1.5px;
-    border-radius:              10px;
-    border-color:               @selected;
-    background-color:           rgba(15, 15, 23, 0.6);
-    children:                   [ "entry" ];
-}
-
 entry {
-    enabled:                    true;
-    background-color:           transparent;
-    text-color:                 @foreground;
-    cursor:                     text;
     placeholder:                " 󰘐  Search projects...";
-    placeholder-color:          rgba(255, 255, 255, 0.4);
-    vertical-align:             0.5;
-}
-
-message {
-    enabled:                    false;
-}
-
-listview {
-    enabled:                    true;
-    columns:                    1;
-    lines:                      7;
-    cycle:                      true;
-    dynamic:                    true;
-    scrollbar:                  false;
-    layout:                     vertical;
-    reverse:                    false;
-    fixed-height:               true;
-    fixed-columns:              true;
-    spacing:                    6px;
-    padding:                    2px 0px;
-    background-color:           transparent;
-    border:                     0px;
 }
 
 element {
-    enabled:                    true;
-    spacing:                    12px;
-    padding:                    8px 14px;
-    border-radius:              8px;
-    background-color:           transparent;
-    cursor:                     pointer;
-}
-
-element normal.normal {
-    background-color:           transparent;
-    text-color:                 @foreground;
-}
-
-element selected.normal {
-    background-color:           @selected;
-    text-color:                 @background;
-}
-
-element-text {
-    background-color:           transparent;
-    text-color:                 inherit;
-    cursor:                     inherit;
-    vertical-align:             0.5;
-    horizontal-align:           0.0;
-}
-
-element-text selected {
-    background-color:           transparent;
-    text-color:                 @background;
+    children:                   [ "element-text" ];
 }

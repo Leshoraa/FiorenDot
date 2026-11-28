@@ -1,24 +1,3 @@
-/* Launcher-only override: Search floating inside top of 1:1 image, 8-row app list on right */
+/* Launcher Config (inherits split 1:1 image + floating search from Fio.rasi) */
 
 @import "~/.config/rofi/config.rasi"
-
-imagebox {
-    orientation:                vertical;
-    padding:                    18px;
-    children:                   [ "inputbar", "dummy" ];
-}
-
-inputbar {
-    background-color:           @search-bg;
-}
-
-listbox {
-    padding:                    16px 18px;
-    spacing:                    0px;
-    children:                   [ "listview" ];
-}
-
-listview {
-    lines:                      8;
-    spacing:                    6px;
-}

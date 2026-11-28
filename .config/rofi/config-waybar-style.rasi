@@ -17,15 +17,15 @@ entry {
 /* ---- Listview ---- */
 listview {
   columns: 1;
-  lines: 6;
+  lines: 8;
   margin: 0px;
   spacing: 6px;
   cycle: true;
 }
 
 /* ---- Elements ---- */
-element-icon {
-  size: 0%;
+element {
+  children: [ "element-text" ];
 }
 element-text {
   horizontal-align: 0.0;

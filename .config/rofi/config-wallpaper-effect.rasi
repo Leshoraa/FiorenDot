@@ -12,14 +12,14 @@ entry {
 /* ---- Listview ---- */
 listview {
   columns: 1;
-  lines: 6;
+  lines: 8;
   spacing: 6px;
   cycle: true;
 }
 
 /* ---- Element ---- */
-element-icon {
-  size: 0%;
+element {
+  children: [ "element-text" ];
 }
 
 element-text {

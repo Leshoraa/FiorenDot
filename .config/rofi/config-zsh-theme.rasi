@@ -21,7 +21,7 @@ entry {
 /* ---- Listview ---- */
 listview {
   columns: 1;
-  lines: 6;
+  lines: 8;
   spacing: 6px;
   border-radius: 10px;
   cycle: true;
@@ -30,6 +30,7 @@ listview {
 /* ---- Element ---- */
 element {
   orientation: horizontal;
+  children: [ "element-text" ];
 }
 
 /* ---- Message ---- */
@@ -38,9 +39,6 @@ message {
 }
 
 /* ---- Element ---- */
-element-icon {
-  size: 0%;
-}
 element-text {
   horizontal-align: 0.0;
   margin: 0px;

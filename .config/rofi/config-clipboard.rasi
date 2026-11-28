@@ -31,6 +31,10 @@ listbox {
   children:                   [ "inputbar", "listview" ];
 }
 
+inputbar {
+  background-color:           @color0;
+}
+
 /* ---- Entry ---- */
 entry {
   placeholder:                " 󰅍  Search Clipboard...";

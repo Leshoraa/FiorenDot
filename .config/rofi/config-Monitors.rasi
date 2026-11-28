@@ -9,16 +9,23 @@ entry {
   horizontal-align: 0.0;
 }
 
+/* ---- Listbox ---- */
+listbox {
+  padding: 20px 18px;
+}
+
 /* ---- Listview ---- */
 listview {
   columns: 1;
-  lines: 8;
+  lines: 9;
   margin: 0px;
+  spacing: 7px;
   cycle: true;
 }
 
 /* ---- Elements ---- */
 element {
+  padding: 10px 14px;
   children: [ "element-text" ];
 }
 element-text {

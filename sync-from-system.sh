@@ -26,6 +26,7 @@ EXCLUDE_ARGS=(
     --exclude="*.pyc"
     --exclude=".initial_startup_done"
     --exclude=".current_wallpaper*"
+    --exclude=".shadow_*.png"
     --exclude=".wallpaper_current.source"
     --exclude="*.disabled"
     --exclude="*.wants"
@@ -120,8 +121,10 @@ safe_copy_file "/etc/udev/rules.d/99-flightcontroller.rules" "$DOTFILES_DIR/syst
 
 safe_copy_file "/etc/sysctl.d/99-zram.conf" "$DOTFILES_DIR/system/sysctl/99-zram.conf"
 safe_copy_file "/etc/sysctl.d/50-cursor.conf" "$DOTFILES_DIR/system/sysctl/50-cursor.conf"
+safe_copy_file "/etc/systemd/resolved.conf.d/cloudflare-dot.conf" "$DOTFILES_DIR/system/network/cloudflare-dot.conf"
 safe_copy_file "/etc/systemd/resolved.conf.d/no-mdns.conf" "$DOTFILES_DIR/system/network/no-mdns.conf"
 safe_copy_file "/etc/nsswitch.conf" "$DOTFILES_DIR/system/network/nsswitch.conf"
+safe_copy_file "/etc/systemd/zram-generator.conf" "$DOTFILES_DIR/system/systemd/zram-generator.conf"
 safe_copy_file "/etc/greetd/config.toml" "$DOTFILES_DIR/system/greetd/config.toml"
 safe_copy_file "/etc/greetd/launch-tuigreet.sh" "$DOTFILES_DIR/system/greetd/launch-tuigreet.sh"
 safe_copy_file "/etc/systemd/system/greetd.service.d/override.conf" "$DOTFILES_DIR/system/greetd/greetd-override.conf"

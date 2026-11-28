@@ -82,6 +82,56 @@ apply_palette_and_ui() {
     wallust run -s "$target_wp" >/dev/null 2>&1 || true
   fi
 
+  # Atomic cached 1:1 square crop for Rofi left panel (no sleep, no truncated file)
+  local sq_cache_dir="$HOME/.cache/rofi_square_wallpapers"
+  local sq_cache="$sq_cache_dir/${hash_key}.png"
+  local rofi_sq="$HOME/.config/rofi/.current_wallpaper_square.png"
+  local rofi_src="$HOME/.config/rofi/.current_wallpaper_square.source"
+  mkdir -p "$sq_cache_dir"
+  if [[ ! -f "$sq_cache" ]]; then
+    local sq_tmp="${sq_cache_dir}/.tmp_${hash_key}_$$.png"
+    if magick "${target_wp}[0]" -resize 500x500^ -gravity center -extent 500x500 "png:$sq_tmp" >/dev/null 2>&1; then
+      mv -f "$sq_tmp" "$sq_cache"
+    else
+      rm -f "$sq_tmp"
+    fi
+  fi
+  if [[ -f "$sq_cache" ]]; then
+    local rofi_sq_tmp="${rofi_sq}.tmp.$$"
+    cp -f "$sq_cache" "$rofi_sq_tmp" && mv -f "$rofi_sq_tmp" "$rofi_sq"
+    printf '%s\n' "$target_wp" > "$rofi_src"
+  fi
+
+  # Atomic cached Gaussian-blur drop-shadow PNGs tinted with Wallust shadow-color
+  local rofi_colors="$HOME/.config/rofi/wallust/colors-rofi.rasi"
+  local shadow_hex="#0c0c12"
+  if [[ -f "$rofi_colors" ]]; then
+    local parsed_hex
+    parsed_hex=$(awk -F'[:;]' '/^[[:space:]]*shadow-color[[:space:]]*:/ { gsub(/[ \t]/, "", $2); print $2; exit }' "$rofi_colors")
+    [[ "$parsed_hex" =~ ^#[0-9a-fA-F]{6}$ ]] && shadow_hex="$parsed_hex"
+  fi
+  local sh_cache_dir="$HOME/.cache/rofi_shadows"
+  local sh_key="${shadow_hex#\#}"
+  mkdir -p "$sh_cache_dir"
+  local spec key cw ch rx ry
+  for spec in "880x460:932:512:905:484" "890x424:942:476:915:448" "1080x460:1132:512:1105:484"; do
+    IFS=':' read -r key cw ch rx ry <<< "$spec"
+    local sh_cache="$sh_cache_dir/${sh_key}_${key}_v3.png"
+    local sh_target="$HOME/.config/rofi/.shadow_${key}.png"
+    if [[ ! -f "$sh_cache" ]]; then
+      local sh_tmp="${sh_cache_dir}/.tmp_${sh_key}_${key}_$$.png"
+      if magick -size "${cw}x${ch}" xc:none -fill "$shadow_hex" -draw "roundrectangle 26,25 ${rx},${ry} 16,16" -channel A -evaluate multiply 0.85 +channel -blur 0x9 "png:$sh_tmp" >/dev/null 2>&1; then
+        mv -f "$sh_tmp" "$sh_cache"
+      else
+        rm -f "$sh_tmp"
+      fi
+    fi
+    if [[ -f "$sh_cache" ]]; then
+      local sh_target_tmp="${sh_target}.tmp.$$"
+      cp -f "$sh_cache" "$sh_target_tmp" && mv -f "$sh_target_tmp" "$sh_target"
+    fi
+  done
+
   # Instant in-place Waybar CSS hot-reload (touch -c avoids pgrep spawn overhead)
   touch -c "$HOME/.config/waybar/style.css" 2>/dev/null || true
 
@@ -139,7 +189,6 @@ done
 (
   swaync-client -rs >/dev/null 2>&1 || true
   pkill -USR1 cava >/dev/null 2>&1 || true
-  pkill -x rofi >/dev/null 2>&1 || true
 
   has_kitty_socket=0
   for sock in /tmp/mykitty*; do
@@ -174,15 +223,6 @@ fi
   if [[ "$cur_src_val" != "$final_wp" ]]; then
     printf '%s\n' "$final_wp" > "$wp_cur_src"
     cp -f "$final_wp" "$wallpaper_current" || true
-  fi
-
-  rofi_source="$HOME/.config/rofi/.current_wallpaper_square.source"
-  rofi_src_val=""
-  IFS= read -r rofi_src_val < "$rofi_source" 2>/dev/null || true
-  if [[ "$rofi_src_val" != "$final_wp" ]]; then
-    printf '%s\n' "$final_wp" > "$rofi_source"
-    pkill -f "current_wallpaper_square.png" >/dev/null 2>&1 || true
-    nice -n 19 magick "${final_wp}[0]" -resize 500x500^ -gravity center -extent 500x500 "$HOME/.config/rofi/.current_wallpaper_square.png" >/dev/null 2>&1 || true
   fi
 
   nice -n 19 "$SCRIPTSDIR/greetd_theme.sh" >/dev/null 2>&1 || true

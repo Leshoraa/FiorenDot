@@ -8,16 +8,22 @@ entry {
   placeholder: " 󰎆  Choose Music Source";
 }
 
+/* ---- Listbox ---- */
+listbox {
+  padding: 20px 18px;
+}
+
 /* ---- Listview ---- */
 listview {
   columns: 1;
-  lines: 8;
-  spacing: 6px;
+  lines: 9;
+  spacing: 7px;
   cycle: true;
 }
 
 /* ---- Element ---- */
 element {
+  padding: 10px 14px;
   children: [ "element-text" ];
 }
 element-text {

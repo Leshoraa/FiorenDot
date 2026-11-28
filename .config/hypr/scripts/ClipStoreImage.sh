@@ -18,7 +18,7 @@ if [[ "$new_item" =~ ^([0-9]+)[[:space:]] ]]; then
     item_id="${BASH_REMATCH[1]}"
     thumb="$CACHE_DIR/${item_id}_square.png"
     (
-        magick "$tmp_img" -gravity center -crop 1:1 +repage -resize 416x416 "$thumb"
+        magick "$tmp_img" -gravity center -crop 1:1 +repage -resize 460x460 "$thumb"
         rm -f "$tmp_img"
     ) &
 else

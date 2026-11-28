@@ -8,11 +8,16 @@ configuration {
   modi: "drun";
 }
 
+/* ---- Listbox ---- */
+listbox {
+  padding: 20px 18px;
+}
+
 /* ---- Listview ---- */
 listview {
   columns: 1;
-  lines: 8;
-  spacing: 6px;
+  lines: 9;
+  spacing: 7px;
   cycle: true;
 }
 
@@ -27,10 +32,12 @@ entry {
 /* ---- Elements ---- */
 element {
   orientation: horizontal;
+  padding: 10px 14px;
   children: [ "element-text" ];
 }
 element-text {
   horizontal-align: 0.0;
+  vertical-align: 0.5;
   margin: 0px;
   padding: 0px;
 }

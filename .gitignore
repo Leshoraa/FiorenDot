@@ -11,6 +11,7 @@
 .current_wallpaper
 .current_wallpaper_square.png
 .current_wallpaper_square.source
+.shadow_*.png
 .wallpaper_current.source
 
 # Shell & tool histories

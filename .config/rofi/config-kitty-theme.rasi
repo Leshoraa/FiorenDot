@@ -11,6 +11,7 @@ configuration {
 /* ---- Listbox ---- */
 listbox {
   border-radius: 12px;
+  padding: 20px 18px;
 }
 
 entry {
@@ -21,8 +22,8 @@ entry {
 /* ---- Listview ---- */
 listview {
   columns: 1;
-  lines: 8;
-  spacing: 6px;
+  lines: 9;
+  spacing: 7px;
   border-radius: 10px;
   cycle: true;
 }
@@ -30,6 +31,7 @@ listview {
 /* ---- Element ---- */
 element {
   orientation: horizontal;
+  padding: 10px 14px;
   children: [ "element-text" ];
 }
 
@@ -41,5 +43,6 @@ message {
 /* ---- Element ---- */
 element-text {
   horizontal-align: 0.0;
+  vertical-align: 0.5;
   margin: 0px;
 }

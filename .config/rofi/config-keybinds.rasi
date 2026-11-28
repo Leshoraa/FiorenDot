@@ -4,8 +4,9 @@
 @import "~/.config/rofi/config.rasi"
 
 window {
-  width:                      1080px;
-  height:                     460px;
+  width:                      1132px;
+  height:                     512px;
+  background-image:           url("~/.config/rofi/.shadow_1080x460.png", both);
 }
 
 /* ---- Entry ---- */
@@ -14,15 +15,21 @@ entry {
   placeholder:                " 󰌌  Search Keybinds";
 }
 
+/* ---- Listbox ---- */
+listbox {
+  padding:                    20px 18px;
+}
+
 /* ---- Listview ---- */
 listview {
   columns:                    1;
-  lines:                      8;
-  spacing:                    6px;
+  lines:                      9;
+  spacing:                    7px;
   cycle:                      true;
 }
 
 /* ---- Elements ---- */
 element {
+  padding:                    10px 14px;
   children:                   [ "element-text" ];
 }

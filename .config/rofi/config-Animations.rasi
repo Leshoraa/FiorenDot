@@ -8,22 +8,28 @@ entry {
   placeholder: " 󰸌  Search / Choose which Animations to load";
 }
 
+/* ---- Listbox ---- */
+listbox {
+  padding: 20px 18px;
+}
+
 /* ---- Listview ---- */
 listview {
   columns: 1;
-  lines: 8;
+  lines: 9;
   margin: 0px;
-  spacing: 6px;
+  spacing: 7px;
   cycle: true;
 }
 
 /* ---- Elements ---- */
 element {
+  padding: 10px 14px;
   children: [ "element-text" ];
 }
 element-text {
   horizontal-align: 0.0;
-  vertical-align: 0.0;
+  vertical-align: 0.5;
   margin: 0px;
   padding: 0px;
 }

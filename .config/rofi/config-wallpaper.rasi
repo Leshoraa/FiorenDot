@@ -10,9 +10,21 @@ configuration {
 }
 
 window {
-  width:                      1082px;
-  height:                     460px;
-  border-radius:              16px;
+  width:                      942px;
+  height:                     476px;
+  background-image:           url("~/.config/rofi/.shadow_890x424.png", both);
+}
+
+imagebox {
+  width:                      424px;
+  height:                     424px;
+  expand:                     false;
+}
+
+listbox {
+  width:                      466px;
+  expand:                     false;
+  padding:                    18px;
 }
 
 /* ---- Entry ---- */
@@ -22,9 +34,9 @@ entry {
   horizontal-align:           0.0;
 }
 
-/* ---- Listview (3 Rows x 3 Columns) ---- */
+/* ---- Listview (3 Rows x 2 Columns) ---- */
 listview {
-  columns:                    3;
+  columns:                    2;
   lines:                      3;
   spacing:                    14px;
   padding:                    0px;
@@ -37,9 +49,9 @@ listview {
 /* ---- Element ---- */
 element {
   orientation:                vertical;
-  padding:                    4px;
+  padding:                    0px;
   spacing:                    0px;
-  border-radius:              12px;
+  border-radius:              10px;
   border:                     2px;
   border-color:               transparent;
   background-color:           transparent;
@@ -70,18 +82,18 @@ element alternate.active {
 element selected.normal {
   border:                     2px;
   border-color:               var(selected);
-  background-color:           rgba(255, 255, 255, 0.08);
+  background-color:           transparent;
 }
 
 element selected.active {
   border:                     2px;
   border-color:               var(selected);
-  background-color:           rgba(255, 255, 255, 0.12);
+  background-color:           transparent;
 }
 
 element-icon {
-  size:                       174px;
-  margin:                     -22px 0px;
+  size:                       204px;
+  margin:                     -45px 0px;
   cursor:                     inherit;
   horizontal-align:           0.5;
   vertical-align:             0.5;

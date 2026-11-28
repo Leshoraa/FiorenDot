@@ -11,6 +11,10 @@ window {
     y-offset: 10px;
     location: north;
     children: [ "entry", "message" ];
+    padding: 0px;
+    background-color: @surface;
+    background-image: linear-gradient(transparent, transparent);
+    border-radius: 16px;
     border: 2px;
     border-color: white/25%;
 }

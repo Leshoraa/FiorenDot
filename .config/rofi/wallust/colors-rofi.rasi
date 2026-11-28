@@ -24,9 +24,10 @@ selected-normal-foreground: #0F1019;
 selected-urgent-background: #9DA2C6;
 selected-urgent-foreground: #0F1019;
 
-background-color: #0F1019;
-surface: #1D1E27;
-search-bg: rgba(15,16,25,0.85);
+background-color: #18191F;
+surface: #18191F;
+search-bg: rgba(18,19,23,0.85);
+shadow-color: #0E0E12;
 background: rgba(0,0,0,0.7);
 foreground: #E9E9EC;
 border-color: #9DA2C6;

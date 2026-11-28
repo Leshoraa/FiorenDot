@@ -33,30 +33,33 @@ configuration {
     border-color:               @selected;
 }
 
-/* ---- Main Window (Clean Solid Surface) ---- */
+/* ---- Main Window (Transparent container for Gaussian drop shadow PNG) ---- */
 window {
     enabled:                    true;
     fullscreen:                 false;
     transparency:               "real";
     cursor:                     "default";
     spacing:                    0px;
-    padding:                    0px;
+    padding:                    20px 26px 32px 26px;
     border:                     0px;
-    border-radius:              16px;
+    border-radius:              0px;
     location:                   center;
     anchor:                     center;
-    width:                      880px;
-    height:                     460px;
-    background-color:           @surface;
+    width:                      932px;
+    height:                     512px;
+    background-color:           transparent;
+    background-image:           url("~/.config/rofi/.shadow_880x460.png", both);
+    children:                   [ "mainbox" ];
 }
 
-/* ---- Main Container ---- */
+/* ---- Main Container (880x460 Card) ---- */
 mainbox {
     enabled:                    true;
     orientation:                horizontal;
     spacing:                    0px;
     padding:                    0px;
-    background-color:           transparent;
+    border-radius:              16px;
+    background-color:           @surface;
     children:                   [ "imagebox", "listbox" ];
 }
 
@@ -78,7 +81,7 @@ imagebox {
 listbox {
     enabled:                    true;
     spacing:                    0px;
-    padding:                    16px 18px;
+    padding:                    22px 18px;
     background-color:           transparent;
     orientation:                vertical;
     children:                   [ "listview" ];
@@ -114,7 +117,7 @@ mode-switcher {
 listview {
     enabled:                    true;
     columns:                    1;
-    lines:                      8;
+    lines:                      9;
     cycle:                      true;
     dynamic:                    true;
     scrollbar:                  false;
@@ -122,7 +125,7 @@ listview {
     reverse:                    false;
     fixed-height:               true;
     fixed-columns:              true;
-    spacing:                    6px;
+    spacing:                    7px;
     padding:                    0px;
     background-color:           transparent;
     border:                     0px;

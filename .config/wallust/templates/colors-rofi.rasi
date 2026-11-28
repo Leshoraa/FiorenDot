@@ -24,9 +24,10 @@ selected-normal-foreground: {{background}};
 selected-urgent-background: {{color12}};
 selected-urgent-foreground: {{background}};
 
-background-color: {{background}};
-surface: {{background | lighten(0.06)}};
-search-bg: rgba({{background | rgb}},0.85);
+background-color: {{color12 | blend(background) | blend(color12) | darken(0.80)}};
+surface: {{color12 | blend(background) | blend(color12) | darken(0.80)}};
+search-bg: rgba({{color12 | blend(background) | blend(color12) | darken(0.85) | rgb}},0.85);
+shadow-color: {{color12 | blend(background) | darken(0.84)}};
 background: rgba(0,0,0,0.7);
 foreground: {{foreground}};
 border-color: {{color12}};

@@ -17,6 +17,18 @@ entry {
     placeholder:                " 󰘐  Search projects...";
 }
 
+listbox {
+    padding:                    20px 18px;
+}
+
+listview {
+    columns:                    1;
+    lines:                      9;
+    spacing:                    7px;
+    cycle:                      true;
+}
+
 element {
+    padding:                    10px 14px;
     children:                   [ "element-text" ];
 }

@@ -46,7 +46,7 @@ window {
     anchor:                     center;
     width:                      880px;
     height:                     460px;
-    background-color:           @color0;
+    background-color:           @surface;
 }
 
 /* ---- Main Container ---- */

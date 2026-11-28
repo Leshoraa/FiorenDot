@@ -25,6 +25,7 @@ selected-urgent-background: #9DA2C6;
 selected-urgent-foreground: #0F1019;
 
 background-color: #0F1019;
+surface: #1D1E27;
 background: rgba(0,0,0,0.7);
 foreground: #E9E9EC;
 border-color: #9DA2C6;

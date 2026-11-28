@@ -25,6 +25,7 @@ selected-urgent-background: {{color12}};
 selected-urgent-foreground: {{background}};
 
 background-color: {{background}};
+surface: {{background | lighten(0.06)}};
 background: rgba(0,0,0,0.7);
 foreground: {{foreground}};
 border-color: {{color12}};

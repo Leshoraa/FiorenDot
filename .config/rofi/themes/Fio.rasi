@@ -44,7 +44,7 @@ window {
     border-radius:              20px;
     location:                   center;
     anchor:                     center;
-    width:                      860px;
+    width:                      880px;
     height:                     460px;
     background-color:           rgba(15, 15, 23, 0.75);
 }
@@ -53,19 +53,19 @@ window {
 mainbox {
     enabled:                    true;
     orientation:                horizontal;
-    spacing:                    24px;
-    padding:                    20px;
+    spacing:                    0px;
+    padding:                    0px;
     background-color:           transparent;
     children:                   [ "imagebox", "listbox" ];
 }
 
-/* ---- Left Panel: 1:1 Wallpaper Preview (Center Crop) ---- */
+/* ---- Left Panel: 1:1 Wallpaper Preview (Full Height) ---- */
 imagebox {
     enabled:                    true;
-    width:                      416px;
-    height:                     416px;
+    width:                      460px;
+    height:                     460px;
     expand:                     false;
-    border-radius:              16px;
+    border-radius:              20px 0px 0px 20px;
     background-color:           transparent;
     background-image:           url("~/.config/rofi/.current_wallpaper_square.png", both);
     children:                   [ "dummy" ];
@@ -75,7 +75,7 @@ imagebox {
 listbox {
     enabled:                    true;
     spacing:                    18px;
-    padding:                    2px 8px 2px 2px;
+    padding:                    22px 24px;
     background-color:           transparent;
     orientation:                vertical;
     children:                   [ "inputbar", "listview" ];

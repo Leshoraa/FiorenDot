@@ -40,9 +40,8 @@ window {
     transparency:               "real";
     cursor:                     "default";
     spacing:                    0px;
-    border:                     2px;
+    border:                     0px;
     border-radius:              20px;
-    border-color:               @selected;
     location:                   center;
     anchor:                     center;
     width:                      860px;

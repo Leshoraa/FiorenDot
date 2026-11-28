@@ -178,6 +178,6 @@ hl.window_rule({ match = { class = "^(jetbrains-*)" }, no_initial_focus = true }
 hl.window_rule({ match = { title = "^(wind.*)$" }, no_initial_focus = true })
 
 -- Layer rules
-hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0.5 })
+hl.layer_rule({ match = { namespace = "rofi" }, blur = false })
 hl.layer_rule({ match = { namespace = "notifications" }, blur = true })
 hl.layer_rule({ match = { namespace = "quickshell:overview" }, blur = true, ignore_alpha = 0.5 })

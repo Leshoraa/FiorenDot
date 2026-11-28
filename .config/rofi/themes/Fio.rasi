@@ -46,7 +46,7 @@ window {
     anchor:                     center;
     width:                      880px;
     height:                     460px;
-    background-color:           rgba(15, 15, 23, 0.75);
+    background-color:           @color0;
 }
 
 /* ---- Main Container ---- */
@@ -89,7 +89,7 @@ inputbar {
     border:                     1.5px;
     border-radius:              12px;
     border-color:               @selected;
-    background-color:           rgba(15, 15, 23, 0.5);
+    background-color:           @color0;
     children:                   [ "entry" ];
 }
 

@@ -2,7 +2,7 @@
 -- User Window & Layer Rules (overlay)
 
 -- Rofi layer rules
-hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0.5 })
+hl.layer_rule({ match = { namespace = "rofi" }, blur = false })
 
 -- Virtual keyboard (wvkbd) layer rules
 hl.layer_rule({ match = { namespace = "wvkbd" }, blur = true })

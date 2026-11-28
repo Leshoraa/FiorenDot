@@ -1,5 +1,5 @@
 /* ---- 💫 https://github.com/JaKooLit 💫 ---- */
-/* Clipboard Config - Split 1:1 Preview matching App Launcher */
+/* Clipboard Config - Search in Left Panel matching App Launcher */
 
 @import "~/.config/rofi/config.rasi"
 
@@ -9,30 +9,36 @@ window {
   border-radius:              16px;
 }
 
-/* ---- Replace static imagebox with dynamic 1:1 icon-current-entry ---- */
+/* ---- Left Panel: Search at Top + Dynamic 1:1 Preview Below ---- */
 mainbox {
   padding:                    0px;
   spacing:                    0px;
-  children:                   [ "icon-current-entry", "listbox" ];
+  children:                   [ "leftbox", "listbox" ];
 }
 
-icon-current-entry {
-  enabled:                    true;
-  size:                       460px;
-  border-radius:              16px 0px 0px 16px;
+leftbox {
+  orientation:                vertical;
+  width:                      460px;
+  height:                     460px;
   expand:                     false;
-  horizontal-align:           0.5;
-  vertical-align:             0.5;
-}
-
-listbox {
-  padding:                    18px 20px;
+  padding:                    18px;
   spacing:                    14px;
-  children:                   [ "inputbar", "listview" ];
+  background-color:           transparent;
+  children:                   [ "inputbar", "icon-current-entry" ];
 }
 
 inputbar {
   background-color:           @color0;
+  expand:                     false;
+}
+
+icon-current-entry {
+  enabled:                    true;
+  size:                       372px;
+  border-radius:              12px;
+  expand:                     true;
+  horizontal-align:           0.5;
+  vertical-align:             0.5;
 }
 
 /* ---- Entry ---- */
@@ -40,10 +46,16 @@ entry {
   placeholder:                " 󰅍  Search Clipboard...";
 }
 
-/* ---- Listview ---- */
+/* ---- Right Panel: List Only ---- */
+listbox {
+  padding:                    16px 18px;
+  spacing:                    0px;
+  children:                   [ "listview" ];
+}
+
 listview {
   columns:                    1;
-  lines:                      7;
+  lines:                      8;
   spacing:                    6px;
   cycle:                      true;
 }

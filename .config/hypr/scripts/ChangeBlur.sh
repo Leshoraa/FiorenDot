@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
 # /* ---- 💫 https://github.com/JaKooLit 💫 ---- */  ##
 # Modified by: Fioren (@Leshoraa)
-# Script for changing blurs on the fly
+# Toggle window transparency and blur globally (Super + Alt + O)
 
 notif="$HOME/.config/swaync/images"
+STATE=$(hyprctl -j getoption decoration:blur:enabled | jq -r '.int')
 
-STATE=$(hyprctl -j getoption decoration:blur:size | jq ".int")
-
-if [ "${STATE}" -gt 6 ]; then
-    hyprctl eval 'hl.config({ decoration = { blur = { size = 6, passes = 2 } } })'
-    notify-send -e -u low -i "$notif/ja.png" "Blur" "⚡ Optimized Blur (Passes: 2, Size: 6)"
+if [ "$STATE" = "1" ]; then
+    hyprctl eval 'hl.config({ decoration = { active_opacity = 1.0, inactive_opacity = 1.0, blur = { enabled = false } } }); hl.window_rule({ name = "solid-opaque", match = { class = ".*" }, opacity = "1.0 1.0", no_blur = true })' >/dev/null
+    notify-send -e -u low -h string:x-canonical-private-synchronous:blur_toggle -i "$notif/ja.png" "Display" "Solid Mode: Transparansi & Blur Mati"
 else
-    hyprctl eval 'hl.config({ decoration = { blur = { size = 16, passes = 3 } } })'
-    notify-send -e -u low -i "$notif/note.png" "Blur" "✨ Ultra Blur (Passes: 3, Size: 16)"
+    hyprctl reload config-only >/dev/null
+    notify-send -e -u low -h string:x-canonical-private-synchronous:blur_toggle -i "$notif/note.png" "Display" "Glass Mode: Transparansi & Blur Aktif"
 fi

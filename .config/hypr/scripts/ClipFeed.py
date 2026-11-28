@@ -19,7 +19,7 @@ def make_thumb(item_id):
         raw_data, _ = p_decode.communicate(input=f"{item_id}\t".encode("utf-8"), timeout=0.5)
         if raw_data:
             p_magick = subprocess.Popen(
-                ["magick", "-", "-gravity", "center", "-crop", "1:1", "+repage", "-resize", "416x416", square_path],
+                ["magick", "-", "-gravity", "center", "-crop", "1:1", "+repage", "-resize", "460x460", square_path],
                 stdin=subprocess.PIPE
             )
             p_magick.communicate(input=raw_data, timeout=1.0)

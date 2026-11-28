@@ -4,8 +4,21 @@
 @import "~/.config/rofi/config.rasi"  
 
 /* ---- Override Mainbox: Replace static imagebox with live icon-current-entry ---- */
+window {
+  width:                      860px;
+  height:                     460px;
+}
+
 mainbox {
+  padding:                    20px;
+  spacing:                    24px;
   children:                   [ "icon-current-entry", "listbox" ];
+}
+
+listbox {
+  padding:                    0px;
+  spacing:                    16px;
+  children:                   [ "inputbar", "listview" ];
 }
 
 icon-current-entry {

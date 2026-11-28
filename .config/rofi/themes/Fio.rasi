@@ -1,15 +1,15 @@
 /* =======================================================
- *   FIO x HYURA — Custom Rofi Interface
- *   Style: Split Horizontal / 1:1 Image + Top Search / Wallust Shadow
+ *   FIO x HYURA — Custom Rofi Base Theme
+ *   Compatible with ClipManager, WallpaperSelect, Emoji, etc.
  * ======================================================= */
 
 configuration {
     modi:                       "drun,run,filebrowser,window";
     show-icons:                 true;
     display-drun:               "󰣇  Apps";
-    display-run:                "  Term";
-    display-filebrowser:        "  Files";
-    display-window:             "  Window";
+    display-run:                "  Term";
+    display-filebrowser:        "  Files";
+    display-window:             "  Window";
     drun-display-format:        "{name}";
     hover-select:               true;
     click-to-exit:              true;
@@ -33,72 +33,63 @@ configuration {
     border-color:               @selected;
 }
 
-/* ---- Outer Wallust Shadow Halo (3-step feathered glow) ---- */
+/* ---- Main Window (Clean Solid Surface) ---- */
 window {
     enabled:                    true;
     fullscreen:                 false;
     transparency:               "real";
     cursor:                     "default";
     spacing:                    0px;
-    padding:                    5px;
+    padding:                    0px;
     border:                     0px;
-    border-radius:              26px;
+    border-radius:              16px;
     location:                   center;
     anchor:                     center;
-    width:                      904px;
-    height:                     484px;
-    background-color:           @shadow-outer;
+    width:                      880px;
+    height:                     460px;
+    background-color:           @surface;
 }
 
+/* ---- Main Container ---- */
 mainbox {
-    enabled:                    true;
-    padding:                    4px;
-    border-radius:              21px;
-    background-color:           @shadow-mid;
-    children:                   [ "shadowbox" ];
-}
-
-shadowbox {
-    enabled:                    true;
-    padding:                    3px;
-    border-radius:              17px;
-    background-color:           @shadow-inner;
-    children:                   [ "innerbox" ];
-}
-
-/* ---- Solid Inner Card ---- */
-innerbox {
     enabled:                    true;
     orientation:                horizontal;
     spacing:                    0px;
     padding:                    0px;
-    border-radius:              14px;
-    background-color:           @surface;
+    background-color:           transparent;
     children:                   [ "imagebox", "listbox" ];
 }
 
-/* ---- Left Panel: 1:1 Wallpaper Preview + Top Floating Search ---- */
+/* ---- Left Panel: 1:1 Wallpaper Preview ---- */
 imagebox {
     enabled:                    true;
-    orientation:                vertical;
     width:                      460px;
     height:                     460px;
     expand:                     false;
-    padding:                    18px;
-    border-radius:              14px 0px 0px 14px;
+    border-radius:              16px 0px 0px 16px;
     background-color:           transparent;
     background-image:           url("~/.config/rofi/.current_wallpaper_square.png", both);
-    children:                   [ "inputbar", "dummy" ];
+    children:                   [ "dummy" ];
 }
 
-/* ---- Floating Search Pill Over Image ---- */
+/* ---- Right Panel: Default Content ---- */
+listbox {
+    enabled:                    true;
+    spacing:                    16px;
+    padding:                    20px 22px;
+    background-color:           transparent;
+    orientation:                vertical;
+    children:                   [ "inputbar", "listview" ];
+}
+
+/* ---- Search Inputbar ---- */
 inputbar {
     enabled:                    true;
     spacing:                    10px;
     padding:                    10px 16px;
     border:                     0px;
     border-radius:              10px;
-    background-color:           @search-bg;
+    background-color:           @color0;
     children:                   [ "entry" ];
 }
 
@@ -108,29 +99,20 @@ entry {
     text-color:                 @foreground;
     cursor:                     text;
     placeholder:                "  Search";
-    placeholder-color:          rgba(255, 255, 255, 0.55);
+    placeholder-color:          rgba(255, 255, 255, 0.50);
     vertical-align:             0.5;
 }
 
-/* Mode switcher intentionally disabled */
+/* Mode switcher disabled */
 mode-switcher {
     enabled:                    false;
 }
 
-/* ---- Right Panel: App List ---- */
-listbox {
-    enabled:                    true;
-    spacing:                    0px;
-    padding:                    16px 18px;
-    background-color:           transparent;
-    orientation:                vertical;
-    children:                   [ "listview" ];
-}
-
+/* ---- Single Column Listview ---- */
 listview {
     enabled:                    true;
     columns:                    1;
-    lines:                      8;
+    lines:                      7;
     cycle:                      true;
     dynamic:                    true;
     scrollbar:                  false;
@@ -138,7 +120,7 @@ listview {
     reverse:                    false;
     fixed-height:               true;
     fixed-columns:              true;
-    spacing:                    6px;
+    spacing:                    8px;
     padding:                    0px;
     background-color:           transparent;
     border:                     0px;

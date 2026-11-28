@@ -11,7 +11,7 @@ local term = defaults.term
 local files = defaults.files
 
 -- Common shortcuts
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("pkill rofi || true && rofi -show drun -modi drun,filebrowser,run,window"), { description = "app launcher" })
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("pkill rofi || true && rofi -show drun -modi drun,filebrowser,run,window -config ~/.config/rofi/config-launcher.rasi"), { description = "app launcher" })
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd('xdg-open "https://"'), { description = "open default browser" })
 hl.bind(mainMod .. " + A", hl.dsp.global("quickshell:overviewToggle"), { description = "desktop overview" })
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(term), { description = "Open terminal" })

@@ -4,9 +4,9 @@
 # Toggle window transparency and blur globally (Super + Alt + O)
 
 notif="$HOME/.config/swaync/images"
-STATE=$(hyprctl -j getoption decoration:blur:enabled | jq -r '.int')
+STATE=$(hyprctl -j getoption decoration:blur:enabled | jq -r '.bool')
 
-if [ "$STATE" = "1" ]; then
+if [ "$STATE" = "true" ]; then
     hyprctl eval 'hl.config({ decoration = { active_opacity = 1.0, inactive_opacity = 1.0, blur = { enabled = false } } }); hl.window_rule({ name = "solid-opaque", match = { class = ".*" }, opacity = "1.0 1.0", no_blur = true })' >/dev/null
     notify-send -e -u low -h string:x-canonical-private-synchronous:blur_toggle -i "$notif/ja.png" "Display" "Solid Mode: Transparansi & Blur Mati"
 else

@@ -6,8 +6,8 @@
 @define-color background rgba(15,16,25,0.25);
 @define-color background-alt #0F1019;
 @define-color cursor #E9E9EC;
-@define-color hovered #9DA2C6;
-@define-color button-background #9DA2C6;
-@define-color button-active #B4AFD1;
-@define-color border #B5B4D0;
+@define-color hovered #9DA2C3;
+@define-color button-background #9DA2C3;
+@define-color button-active #B4B0CE;
+@define-color border #B5B4CE;
 @define-color urgent #E9E9EC;

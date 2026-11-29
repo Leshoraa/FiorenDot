@@ -24,52 +24,52 @@
     "editor.semanticHighlighting.enabled": false,
     "editor.bracketPairColorization.enabled": false,
     "workbench.colorCustomizations": {
-        "editor.selectionBackground": "#9DA2C680",
-        "editor.selectionHighlightBackground": "#9DA2C640",
+        "editor.selectionBackground": "#9DA2C380",
+        "editor.selectionHighlightBackground": "#9DA2C340",
         "titleBar.activeBackground": "#0A0A10",
         "titleBar.activeForeground": "#0A0A10",
         "titleBar.inactiveBackground": "#0A0A10",
         "titleBar.inactiveForeground": "#0A0A10",
-        "tab.activeBorderTop": "#9DA2C6",
+        "tab.activeBorderTop": "#9DA2C3",
         "editorGutter.background": "#0A0A10",
         "editor.background": "#0A0A10",
         "editor.foreground": "#E9E9EC",
         "sideBar.background": "#0A0A10",
-        "sideBar.foreground": "#9DA2C6",
-        "list.activeSelectionForeground": "#9DA2C6",
-        "list.inactiveSelectionForeground": "#9DA2C6",
-        "list.focusForeground": "#9DA2C6",
-        "list.hoverForeground": "#9DA2C6",
+        "sideBar.foreground": "#9DA2C3",
+        "list.activeSelectionForeground": "#9DA2C3",
+        "list.inactiveSelectionForeground": "#9DA2C3",
+        "list.focusForeground": "#9DA2C3",
+        "list.hoverForeground": "#9DA2C3",
         "activityBar.background": "#0A0A10",
-        "activityBar.foreground": "#9DA2C6",
+        "activityBar.foreground": "#9DA2C3",
         "statusBar.background": "#0A0A10",
         "statusBar.foreground": "#E9E9EC",
         "terminal.ansiBlack": "#0F1019",
-        "terminal.ansiRed": "#A3A1BC",
-        "terminal.ansiGreen": "#A7A1B7",
-        "terminal.ansiYellow": "#99A5B9",
-        "terminal.ansiBlue": "#9DA2C6",
-        "terminal.ansiMagenta": "#99A6B9",
-        "terminal.ansiCyan": "#ADBAD9",
+        "terminal.ansiRed": "#A3A2BA",
+        "terminal.ansiGreen": "#A7A1B5",
+        "terminal.ansiYellow": "#9AA5B7",
+        "terminal.ansiBlue": "#9DA2C3",
+        "terminal.ansiMagenta": "#9AA5B7",
+        "terminal.ansiCyan": "#AFBAD5",
         "terminal.ansiWhite": "#E9E9EC",
         "editorStickyScroll.background": "#0A0A10",
         "editorStickyScrollHover.background": "#0A0A10",
         "tab.activeBackground": "#0A0A10",
         "tab.inactiveBackground": "#0A0A10",
-        "tab.activeForeground": "#9DA2C6",
-        "tab.activeUnfocusedForeground": "#9DA2C6",
-        "breadcrumb.foreground": "#9DA2C6",
+        "tab.activeForeground": "#9DA2C3",
+        "tab.activeUnfocusedForeground": "#9DA2C3",
+        "breadcrumb.foreground": "#9DA2C3",
         "breadcrumb.focusForeground": "#E9E9EC",
         "textLink.foreground": "#E9E9EC",
-        "textLink.activeForeground": "#9DA2C6",
-        "button.background": "#9DA2C6",
+        "textLink.activeForeground": "#9DA2C3",
+        "button.background": "#9DA2C3",
         "button.foreground": "#0A0A10",
-        "button.hoverBackground": "#9DA2C6",
+        "button.hoverBackground": "#9DA2C3",
         "button.secondaryBackground": "#0A0A10",
         "button.secondaryForeground": "#E9E9EC"
     },
     "editor.tokenColorCustomizations": {
-        "comments": "#B4AFD1",
+        "comments": "#B4B0CE",
         "textMateRules": [
             {
                 "scope": [
@@ -97,7 +97,7 @@
                     "variable.language.this.cs"
                 ],
                 "settings": {
-                    "foreground": "#9DA2C6"
+                    "foreground": "#9DA2C3"
                 }
             },
             {
@@ -110,7 +110,7 @@
                     "constant.numeric"
                 ],
                 "settings": {
-                    "foreground": "#9DA2C6"
+                    "foreground": "#9DA2C3"
                 }
             },
             {
@@ -130,7 +130,7 @@
                     "punctuation.definition.template-expression.end.js"
                 ],
                 "settings": {
-                    "foreground": "#9DA2C6"
+                    "foreground": "#9DA2C3"
                 }
             }
         ]

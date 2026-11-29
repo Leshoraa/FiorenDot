@@ -6,12 +6,12 @@
     "layerBackground3": "#25262E",
     "surfaceText": "#E9E9EC",
     "secondaryText": "#BFBFC2",
-    "borderPrimary": "#9DA2C6",
+    "borderPrimary": "#9DA2C3",
     "shadowColor": "#000000",
-    "accentPrimary": "#9DA2C6",
-    "accentSecondary": "#B4AFD1",
-    "selectionBackground": "#9DA2C6",
+    "accentPrimary": "#9DA2C3",
+    "accentSecondary": "#B4B0CE",
+    "selectionBackground": "#9DA2C3",
     "accentPrimaryText": "#0F1019",
     "selectionText": "#0F1019",
-    "borderSecondary": "#B4AFD1"
+    "borderSecondary": "#B4B0CE"
 }

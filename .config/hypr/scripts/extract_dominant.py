@@ -19,7 +19,7 @@ import subprocess
 import sys
 
 # Bump whenever the palette algorithm changes to invalidate cached themes.
-CACHE_VERSION = "v19"
+CACHE_VERSION = "v20"
 
 CONTENT_KEYS = [
     'color1', 'color2', 'color3', 'color4', 'color5', 'color6',
@@ -112,6 +112,21 @@ def hue_dist(a, b):
     return min(d, 360.0 - d)
 
 
+def max_srgb_chroma(L, h_deg):
+    """Find the maximum in-gamut sRGB chroma at OKLCH (L, h_deg)."""
+    h_rad = math.radians(h_deg % 360.0)
+    ca, cb = math.cos(h_rad), math.sin(h_rad)
+    lo, hi = 0.0, 0.40
+    for _ in range(18):
+        mid = 0.5 * (lo + hi)
+        r, g, b = oklab_to_linear_srgb(L, mid * ca, mid * cb)
+        if 0.0 <= r <= 1.0 and 0.0 <= g <= 1.0 and 0.0 <= b <= 1.0:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
 def ensure_bright_contrast(L, C, h, bg_hex, target=4.8, max_L=0.90):
     """Raise OKLCH lightness until the color meets `target` contrast against `bg_hex`."""
     hx = oklch_to_hex(L, C, h)
@@ -153,7 +168,7 @@ def extract_hue_families(L, a, b, C, h, N):
     hc = np.round(h[cmask]).astype(int) % 360
     Cc, Lc, ac, bc = C[cmask], L[cmask], a[cmask], b[cmask]
 
-    hist = np.bincount(hc, weights=(Cc ** 0.65), minlength=360)
+    hist = np.bincount(hc, weights=(Cc ** 0.55), minlength=360)
     kernel = np.array([15 - abs(k) for k in range(-14, 15)], dtype=float)
     kernel /= kernel.sum()
     padded = np.concatenate([hist[-14:], hist, hist[:14]])
@@ -173,16 +188,16 @@ def extract_hue_families(L, a, b, C, h, N):
         share = float(m.sum() / N)
         if share < 0.0145:
             continue
-        w = Cc[m] ** 1.1
+        w = Cc[m] ** 0.45
         wsum = float(w.sum())
         a_rep = float((ac[m] * w).sum() / wsum)
         b_rep = float((bc[m] * w).sum() / wsum)
         h_rep = (math.degrees(math.atan2(b_rep, a_rep)) + 360.0) % 360.0
-        C_rep = float(np.percentile(Cc[m], 65))
+        C_rep = float(np.percentile(Cc[m], 45))
         L_rep = float((Lc[m] * w).sum() / wsum)
         if (C_rep / max(L_rep, 0.26)) < 0.058 and C_rep < 0.024:
             continue
-        score = (share ** 0.85) * (C_rep ** 0.20)
+        score = (share ** 0.85) * (C_rep ** 0.18)
         raw_families.append({
             'score': score, 'share': share,
             'L': L_rep, 'C': C_rep, 'h': h_rep,
@@ -195,7 +210,7 @@ def extract_hue_families(L, a, b, C, h, N):
             families.append(fam)
 
     if not families:
-        w = Cc ** 1.1
+        w = Cc ** 0.45
         wsum = float(w.sum())
         a_rep = float((ac * w).sum() / wsum)
         b_rep = float((bc * w).sum() / wsum)
@@ -203,7 +218,7 @@ def extract_hue_families(L, a, b, C, h, N):
         families = [{
             'score': 1.0, 'share': c_frac,
             'L': float((Lc * w).sum() / wsum),
-            'C': float(np.percentile(Cc, 65)),
+            'C': float(np.percentile(Cc, 45)),
             'h': h_rep,
         }]
 
@@ -260,13 +275,22 @@ def neutral_palette(img_path):
     }
 
 
-def make_bright(fam, bg_hex, target_L=0.73, min_contrast=5.0, c_scale=1.12):
+def make_bright(fam, bg_hex, target_L=0.73, min_contrast=5.0, c_scale=1.0):
     """Lift an image color family into a bright, contrast-safe content color."""
     L_use = clamp(max(fam['L'], target_L), target_L, 0.84)
-    # Preserve relative colorfulness when lifting dark colors (e.g. slate blue) to bright L.
-    lift = (L_use / max(fam['L'], 0.36)) ** 0.72 if fam['L'] < L_use else 1.0
-    max_c = 0.12 if fam['C'] < 0.045 else 0.21
-    C_use = clamp(fam['C'] * c_scale * lift, min(fam['C'], 0.04), max_c)
+    # Only gently lift chroma for dark/muted hues so already-colorful hues stay faithful.
+    muted_blend = clamp((0.085 - fam['C']) / 0.045, 0.0, 1.0)
+    raw_lift = (L_use / max(fam['L'], 0.36)) ** 0.65 if fam['L'] < L_use else 1.0
+    lift = 1.0 + (raw_lift - 1.0) * muted_blend
+    c_boost = 1.0 + 0.08 * muted_blend
+
+    # Cap chroma relative to sRGB gamut (extra headroom on sky/cyan-blue hues).
+    c_gamut = max_srgb_chroma(L_use, fam['h'])
+    blue_w = max(0.0, 1.0 - hue_dist(fam['h'], 225.0) / 45.0)
+    gamut_cap = c_gamut * (0.68 - 0.06 * blue_w)
+    max_c = min(0.11 if fam['C'] < 0.045 else 0.17, gamut_cap)
+
+    C_use = clamp(fam['C'] * c_scale * c_boost * lift, min(fam['C'], 0.04), max_c)
     return ensure_bright_contrast(L_use, C_use, fam['h'], bg_hex, target=min_contrast)
 
 

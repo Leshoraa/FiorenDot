@@ -3,25 +3,25 @@
  /* wallust template - colors-rofi */
 
 * {
-active-background: #9DA2C6;
+active-background: #9DA2C3;
 active-foreground: #0F1019;
 normal-background: #0F1019;
 normal-foreground: #E9E9EC;
-urgent-background: #B4AFD1;
+urgent-background: #B4B0CE;
 urgent-foreground: #0F1019;
 
-alternate-active-background: #B1BFD5;
+alternate-active-background: #B2BED2;
 alternate-active-foreground: #0F1019;
 alternate-normal-background: #0F1019;
 alternate-normal-foreground: #E9E9EC;
 alternate-urgent-background: #0F1019;
 alternate-urgent-foreground: #E9E9EC;
 
-selected-active-background: #9DA2C6;
+selected-active-background: #9DA2C3;
 selected-active-foreground: #0F1019;
-selected-normal-background: #9DA2C6;
+selected-normal-background: #9DA2C3;
 selected-normal-foreground: #0F1019;
-selected-urgent-background: #9DA2C6;
+selected-urgent-background: #9DA2C3;
 selected-urgent-foreground: #0F1019;
 
 background-color: #18191F;
@@ -30,23 +30,23 @@ search-bg: rgba(18,19,23,0.85);
 shadow-color: #0E0E12;
 background: rgba(0,0,0,0.7);
 foreground: #E9E9EC;
-border-color: #9DA2C6;
+border-color: #9DA2C3;
 
 color0: #0F1019;
-color1: #A3A1BC;
-color2: #A7A1B7;
-color3: #99A5B9;
-color4: #9DA2C6;
-color5: #99A6B9;
-color6: #ADBAD9;
+color1: #A3A2BA;
+color2: #A7A1B5;
+color3: #9AA5B7;
+color4: #9DA2C3;
+color5: #9AA5B7;
+color6: #AFBAD5;
 color7: #E9E9EC;
 color8: #3C3F4E;
-color9: #B5B4D0;
+color9: #B5B4CE;
 color10: #4B4C55;
-color11: #B1BFD5;
-color12: #9DA2C6;
-color13: #B4AFD1;
-color14: #B8BEE4;
+color11: #B2BED2;
+color12: #9DA2C3;
+color13: #B4B0CE;
+color14: #B9BEE4;
 color15: #E9E9EC;
 
 

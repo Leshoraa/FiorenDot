@@ -6,7 +6,7 @@ Personal workstation & 2-in-1 convertible setup featuring custom ACPI/power tuni
 
 > [!CAUTION]
 > **Strict Device Lock**: Do **not** blindly run `./install.sh` or copy `system/` configs onto other machines. Several components are pinned to this chassis and will break non-matching hardware:
-> 1. **Boot / ACPI (`acpi_override.img`, `loader-linux.conf`)**: Injects a custom SSDT (`CpuPlugA` / `ZPSS`) and forces `amd_pstate=active amdgpu.runpm=1 amdgpu.bapm=1` for Ryzen 5 5600H (Cezanne).
+> 1. **Boot / ACPI (`acpi_override.img`, `loader-linux.conf`)**: Injects a custom SSDT (`CpuPlugA` / `ZPSS`) and sets `amd_pstate=active transparent_hugepage=madvise systemd.gpt_auto=0` for Ryzen 5 5600H (Cezanne) alongside `amdgpu.conf` (`runpm=-1 noretry=0`).
 > 2. **Battery Threshold (`asus-battery-charge-threshold.service`)**: Writes to ASUS-specific sysfs (`/sys/class/power_supply/BATT/charge_control_end_threshold`).
 > 3. **Touchpad NumberPad (`asus_touchpad_numpad.service`)**: Binds a uinput daemon to the `TN3402QA` NumberPad matrix.
 > 4. **Touchscreen & Rotation (`TouchRotate.sh`)**: Targets device ID `wdht1f01:00-2575:0911` and convertible sensor transforms.
@@ -49,8 +49,8 @@ https://github.com/user-attachments/assets/d04b9009-9919-40bc-a0a7-0fad74e87f09
 
 ### 6. Audio, Networking & Offline Productivity
 * **PipeWire Native Filter-Chain DSP**: Runs the `Harman Kardon VivoBook` speaker EQ, Calf BassEnhancer, and LSP Limiter in-process (`pipewire.conf.d`) with negligible RAM overhead instead of keeping EasyEffects open in the background (`Clean Mic RNNoise` ready via `noise-suppression-for-voice`).
-* **Conflict-Free mDNS**: `system/network/no-mdns.conf` disables duplicate mDNS in `systemd-resolved` (`MulticastDNS=no`) and `nsswitch.conf` enables `mdns_minimal` so `avahi-daemon` resolves `.local` cleanly without hostname collisions or NSS warnings.
-* **Performance Stack**: `systemd-zram-generator` (`zstd`, 50% RAM), capped `journald` logs (`50M` disk / `16M` runtime), PipeWire rlimits real-time audio (`RTPRIO 88` without RTKit overhead), strict `/boot` mask (`0077`), silent kernel boot flags, and passwordless sysfs udev rules.
+* **Conflict-Free mDNS & Wi-Fi Regdom**: `system/network/no-mdns.conf` disables duplicate mDNS in `systemd-resolved` (`MulticastDNS=no`), `nsswitch.conf` configures `mdns_minimal`, and `wireless-regdom` sets `WIRELESS_REGDOM="ID"` with `wireless-regdb`.
+* **Performance Stack**: `systemd-zram-generator` (`zstd`, 50% RAM, ZRAM-only swap via `systemd.gpt_auto=0`), NVMe writeback caps (`vm.dirty_bytes=256M` / `vm.dirty_background_bytes=64M`), `kernel.nmi_watchdog=0`, `THP=madvise`, `ananicy-cpp` + `earlyoom`, capped `journald` (`50M` disk / `16M` runtime) and `coredump` (`64M`), PipeWire rlimits real-time audio (`RTPRIO 88` without RTKit overhead), strict `/boot` mask (`0077`), silent kernel boot flags, and passwordless sysfs udev rules.
 * **Offline Tools**: Tesseract screen OCR (`eng+ind` -> `wl-copy`), Rofi project launcher (`~/Projects`), and Qalculate modal.
 
 ---

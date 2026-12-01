@@ -6,7 +6,7 @@ ACTION=="add", SUBSYSTEM=="module", KERNEL=="snd_hda_intel", ATTR{parameters/pow
 ACTION=="add", SUBSYSTEM=="module", KERNEL=="pcie_aspm", ATTR{parameters/policy}="powersave"
 
 # Runtime PM for PCI devices
-ACTION=="add", SUBSYSTEM=="pci", ATTR{power/control}="auto"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{class}!="0x03*", ATTR{power/control}="auto"
 
 # Ensure CPU boost sysfs permission allows non-root user control
 SUBSYSTEM=="cpu", RUN+="/usr/bin/chmod 0666 /sys/devices/system/cpu/cpufreq/boost"

@@ -5,7 +5,7 @@
 
 configuration {
     modi:                       "drun,run,filebrowser,window";
-    show-icons:                 true;
+    show-icons:                 false;
     display-drun:               "󰣇  Apps";
     display-run:                "  Term";
     display-filebrowser:        "  Files";

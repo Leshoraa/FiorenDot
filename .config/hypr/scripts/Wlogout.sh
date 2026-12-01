@@ -53,7 +53,7 @@ selected_option=$(echo -e "$options" | rofi -dmenu \
 case "$selected_option" in
     "$lock")
         restore_blur_now
-        hyprlock
+        "$HOME/.local/bin/hyprlock-fprint"
         ;;
     "$logout")
         restore_blur_after_fade

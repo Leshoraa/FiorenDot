@@ -14,6 +14,7 @@ ensure_dpms_on() {
 
 # 1. Immediate DPMS check on wake
 ensure_dpms_on
+pidof hyprlock >/dev/null 2>&1 && "$HOME/.local/bin/hyprlock-fprint" --ctl resume >/dev/null 2>&1 || true
 
 # 2. Gentle input/VFR wake + delayed DPMS guard in background so hypridle never blocks
 (
@@ -30,6 +31,13 @@ ensure_dpms_on
 
     sleep 0.5
     ensure_dpms_on
+
+    # Re-apply touchscreen enabled state if it was active before suspend
+    TS_STATUS="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/touchscreen.status"
+    if [[ -f "$TS_STATUS" ]] && [[ "$(cat "$TS_STATUS" 2>/dev/null)" == "enabled" ]]; then
+        sleep 0.4
+        hyprctl eval "hl.device({ name = 'wdht1f01:00-2575:0911', enabled = true }); hl.device({ name = 'wdht1f01:00-2575:0911-stylus', enabled = true }); hl.config({ input = { touchdevice = { enabled = true } } })" >/dev/null 2>&1 || true
+    fi
 ) >/dev/null 2>&1 &
 
 # 3. Recover WirePlumber asynchronously without stalling wake/UI

@@ -85,7 +85,7 @@
     "return-type": "json",
     "escape": true,
     "exec-on-event": true,
-    "interval": 2,
+    "interval": 5,
     "exec": "$HOME/.config/hypr/scripts/Hypridle.sh status",
     "on-click": "$HOME/.config/hypr/scripts/Hypridle.sh toggle",
     "on-click-right": "hyprlock"
@@ -93,7 +93,7 @@
 
 "custom/keyboard": {
 	"exec": "cat $HOME/.cache/kb_layout",
-	"interval": 1,
+	"interval": 3,
 	"format": " {}",
 	"on-click": "$HOME/.config/hypr/scripts/SwitchKeyboardLayout.sh",
 },
@@ -111,7 +111,8 @@
 "custom/nightlight": {
 	"return-type": "json",
 	"exec": "$HOME/.config/hypr/scripts/Hyprsunset.sh status",
-	"interval": 3,
+	"exec-on-event": true,
+	"interval": 10,
 	"format": "{text}",
 	"min-length": 2,
 	"on-click": "$HOME/.config/hypr/scripts/Hyprsunset.sh toggle",

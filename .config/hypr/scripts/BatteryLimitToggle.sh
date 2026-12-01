@@ -52,24 +52,27 @@ send_notify() {
 }
 
 get_threshold() {
-    if [ -f "$THRESHOLD_FILE" ]; then
-        cat "$THRESHOLD_FILE" 2>/dev/null || echo "100"
+    local val=""
+    if [ -r "$THRESHOLD_FILE" ] && read -r val < "$THRESHOLD_FILE" 2>/dev/null; then
+        printf '%s\n' "${val:-100}"
     else
         echo "100"
     fi
 }
 
 get_capacity() {
-    if [ -f "$BAT_CAPACITY_FILE" ]; then
-        cat "$BAT_CAPACITY_FILE" 2>/dev/null || echo "0"
+    local val=""
+    if [ -r "$BAT_CAPACITY_FILE" ] && read -r val < "$BAT_CAPACITY_FILE" 2>/dev/null; then
+        printf '%s\n' "${val:-0}"
     else
         echo "0"
     fi
 }
 
 get_battery_status() {
-    if [ -f "$BAT_STATUS_FILE" ]; then
-        cat "$BAT_STATUS_FILE" 2>/dev/null || echo ""
+    local val=""
+    if [ -r "$BAT_STATUS_FILE" ] && read -r val < "$BAT_STATUS_FILE" 2>/dev/null; then
+        printf '%s\n' "$val"
     else
         echo ""
     fi
@@ -78,13 +81,13 @@ get_battery_status() {
 is_charger_plugged() {
     local ac=0
     local st=""
-    if [ -f "$AC_ONLINE_FILE" ]; then
-        ac=$(cat "$AC_ONLINE_FILE" 2>/dev/null || echo "0")
+    if [ -r "$AC_ONLINE_FILE" ]; then
+        read -r ac < "$AC_ONLINE_FILE" 2>/dev/null || ac=0
     fi
-    if [ -f "$BAT_STATUS_FILE" ]; then
-        st=$(cat "$BAT_STATUS_FILE" 2>/dev/null || echo "")
+    if [ -r "$BAT_STATUS_FILE" ]; then
+        read -r st < "$BAT_STATUS_FILE" 2>/dev/null || st=""
     fi
-    if [ "$ac" -eq 1 ] || [ "$st" = "Charging" ] || [ "$st" = "Full" ]; then
+    if [ "${ac:-0}" -eq 1 ] || [ "$st" = "Charging" ] || [ "$st" = "Full" ]; then
         return 0
     fi
     return 1
@@ -92,11 +95,11 @@ is_charger_plugged() {
 
 get_saved_limit() {
     local target=""
-    if [ -f "$SYS_STATE_FILE" ] && [ -s "$SYS_STATE_FILE" ]; then
-        target=$(cat "$SYS_STATE_FILE" 2>/dev/null || echo "")
+    if [ -r "$SYS_STATE_FILE" ] && [ -s "$SYS_STATE_FILE" ]; then
+        read -r target < "$SYS_STATE_FILE" 2>/dev/null || target=""
     fi
-    if [ -z "$target" ] && [ -f "$PERSISTENT_FILE" ] && [ -s "$PERSISTENT_FILE" ]; then
-        target=$(cat "$PERSISTENT_FILE" 2>/dev/null || echo "")
+    if [ -z "$target" ] && [ -r "$PERSISTENT_FILE" ] && [ -s "$PERSISTENT_FILE" ]; then
+        read -r target < "$PERSISTENT_FILE" 2>/dev/null || target=""
     fi
     if [ "$target" != "80" ] && [ "$target" != "100" ]; then
         target="80"
@@ -223,6 +226,11 @@ daemon_loop() {
         prev_ac=0
     fi
 
+    local udev_fd=""
+    if command -v udevadm >/dev/null 2>&1; then
+        exec {udev_fd}< <(exec udevadm monitor --udev --subsystem-match=power_supply 2>/dev/null) || udev_fd=""
+    fi
+
     while true; do
         local current_ac=0
         if is_charger_plugged; then
@@ -298,13 +306,14 @@ daemon_loop() {
         local st
         st=$(get_battery_status)
         if [ "$thresh" -ge 100 ] && [ "$current_ac" -eq 1 ] && { [ "$cap" -ge 99 ] || [ "$st" = "Full" ]; }; then
+            local now
+            printf -v now '%(%s)T' -1
             if [ ! -f "$TIMER_FILE" ]; then
-                date +%s > "$TIMER_FILE" 2>/dev/null || true
+                printf '%s\n' "$now" > "$TIMER_FILE" 2>/dev/null || true
             else
-                local start_time now elapsed
-                start_time=$(cat "$TIMER_FILE" 2>/dev/null || echo "")
+                local start_time="" elapsed
+                [ -r "$TIMER_FILE" ] && read -r start_time < "$TIMER_FILE" 2>/dev/null || start_time=""
                 if [ -n "$start_time" ]; then
-                    now=$(date +%s)
                     elapsed=$((now - start_time))
                     if [ "$elapsed" -ge "$SOAK_SECONDS" ]; then
                         if set_threshold 80; then
@@ -313,14 +322,26 @@ daemon_loop() {
                         fi
                     fi
                 else
-                    date +%s > "$TIMER_FILE" 2>/dev/null || true
+                    printf '%s\n' "$now" > "$TIMER_FILE" 2>/dev/null || true
                 fi
             fi
         elif [ -f "$TIMER_FILE" ]; then
             rm -f "$TIMER_FILE" 2>/dev/null || true
         fi
 
-        sleep 2
+        if [ -n "${udev_fd:-}" ]; then
+            local rc=0
+            read -r -t 20 -u "$udev_fd" _ || rc=$?
+            if [ "$rc" -eq 0 ]; then
+                while read -r -t 0.1 -u "$udev_fd" _; do :; done
+            elif [ "$rc" -le 128 ]; then
+                exec {udev_fd}<&- 2>/dev/null || true
+                udev_fd=""
+                sleep 20
+            fi
+        else
+            sleep 20
+        fi
     done
 }
 

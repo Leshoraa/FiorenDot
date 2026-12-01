@@ -1,0 +1,5 @@
+{ "type": "Compositor", "nice": -8, "ioclass": "best-effort", "ionice": 0 }
+{ "type": "LowLatency", "nice": -10, "ioclass": "best-effort", "ionice": 0 }
+{ "type": "DesktopUI", "nice": -3, "ioclass": "best-effort", "ionice": 2 }
+{ "type": "HeavyBuild", "nice": 10, "ioclass": "best-effort", "ionice": 6, "sched": "batch" }
+{ "type": "BgWorker", "nice": 12, "ioclass": "idle" }

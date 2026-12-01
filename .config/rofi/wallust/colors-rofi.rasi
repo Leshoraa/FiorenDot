@@ -3,51 +3,51 @@
  /* wallust template - colors-rofi */
 
 * {
-active-background: #9DA2C3;
-active-foreground: #0F1019;
-normal-background: #0F1019;
-normal-foreground: #E9E9EC;
-urgent-background: #B4B0CE;
-urgent-foreground: #0F1019;
+active-background: #98A1D4;
+active-foreground: #090A12;
+normal-background: #090A12;
+normal-foreground: #E8E9EE;
+urgent-background: #B4ADDF;
+urgent-foreground: #090A12;
 
-alternate-active-background: #B2BED2;
-alternate-active-foreground: #0F1019;
-alternate-normal-background: #0F1019;
-alternate-normal-foreground: #E9E9EC;
-alternate-urgent-background: #0F1019;
-alternate-urgent-foreground: #E9E9EC;
+alternate-active-background: #AABFE0;
+alternate-active-foreground: #090A12;
+alternate-normal-background: #090A12;
+alternate-normal-foreground: #E8E9EE;
+alternate-urgent-background: #090A12;
+alternate-urgent-foreground: #E8E9EE;
 
-selected-active-background: #9DA2C3;
-selected-active-foreground: #0F1019;
-selected-normal-background: #9DA2C3;
-selected-normal-foreground: #0F1019;
-selected-urgent-background: #9DA2C3;
-selected-urgent-foreground: #0F1019;
+selected-active-background: #98A1D4;
+selected-active-foreground: #090A12;
+selected-normal-background: #98A1D4;
+selected-normal-foreground: #090A12;
+selected-urgent-background: #98A1D4;
+selected-urgent-foreground: #090A12;
 
-background-color: #18191F;
-surface: #18191F;
-search-bg: rgba(18,19,23,0.85);
-shadow-color: #0E0E12;
+background-color: #171921;
+surface: #171921;
+search-bg: rgba(17,19,25,0.85);
+shadow-color: #0D0E12;
 background: rgba(0,0,0,0.7);
-foreground: #E9E9EC;
-border-color: #9DA2C3;
+foreground: #E8E9EE;
+border-color: #98A1D4;
 
-color0: #0F1019;
-color1: #A3A2BA;
-color2: #A7A1B5;
-color3: #9AA5B7;
-color4: #9DA2C3;
-color5: #9AA5B7;
-color6: #AFBAD5;
-color7: #E9E9EC;
-color8: #3C3F4E;
-color9: #B5B4CE;
-color10: #4B4C55;
-color11: #B2BED2;
-color12: #9DA2C3;
-color13: #B4B0CE;
-color14: #B9BEE4;
-color15: #E9E9EC;
+color0: #090A12;
+color1: #A1A0C7;
+color2: #A79FC0;
+color3: #92A6C4;
+color4: #98A1D4;
+color5: #91A6C4;
+color6: #A5BAE8;
+color7: #E8E9EE;
+color8: #3A3C4B;
+color9: #B4B2DC;
+color10: #484A53;
+color11: #AABFE0;
+color12: #98A1D4;
+color13: #B4ADDF;
+color14: #B6BEEC;
+color15: #E8E9EE;
 
 
 }

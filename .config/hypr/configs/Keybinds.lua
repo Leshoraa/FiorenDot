@@ -87,7 +87,7 @@ hl.bind("CTRL + ALT + Delete",       hl.dsp.exit(),                             
 hl.bind(mainMod .. " + SHIFT + Q",   hl.dsp.window.close(),                                          { description = "close active window" })
 hl.bind(mainMod .. " + Q",           hl.dsp.exec_cmd(scriptsDir .. "/KillActiveProcess.sh"),         { description = "Terminate active process" })
 hl.bind("ALT + F4",                  hl.dsp.no_op())
-hl.bind(mainMod .. " + SHIFT + L",   hl.dsp.exec_cmd("hyprlock"),                                    { description = "lock screen" })
+hl.bind(mainMod .. " + SHIFT + L",   hl.dsp.exec_cmd(home .. "/.local/bin/hyprlock-fprint"),              { description = "lock screen" })
 hl.bind(mainMod .. " + CTRL + SHIFT + L", hl.dsp.exec_cmd(scriptsDir .. "/Hypridle.sh toggle"),      { description = "Toggle Hypridle" })
 hl.bind("ALT + P",                   hl.dsp.exec_cmd(scriptsDir .. "/Wlogout.sh"),                   { description = "powermenu" })
 hl.bind(mainMod .. " + N",           hl.dsp.exec_cmd("swaync-client -t -sw"),                        { description = "notification panel" })

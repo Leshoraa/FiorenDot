@@ -10,14 +10,28 @@ ALARM_PID_FILE="/tmp/waybar_alarm_sound.pid"
 QS_ALARM_DIR="$HOME/.config/quickshell/alarm"
 
 get_now() {
-    date +%s
+    printf '%(%s)T\n' -1
 }
 
 read_state() {
-    if [ -f "$STATE_FILE" ]; then
-        cat "$STATE_FILE" 2>/dev/null
+    if [ -r "$STATE_FILE" ]; then
+        printf '%s\n' "$(< "$STATE_FILE")"
     else
         echo '{"status":"idle","target":0,"total":0}'
+    fi
+}
+
+parse_state() {
+    local curr_state
+    curr_state=$(read_state)
+    if [[ "$curr_state" =~ \"status\":\"([^\"]+)\".*\"target\":([0-9]+).*\"total\":([0-9]+) ]]; then
+        STATE_STATUS="${BASH_REMATCH[1]}"
+        STATE_TARGET="${BASH_REMATCH[2]}"
+        STATE_TOTAL="${BASH_REMATCH[3]}"
+    else
+        STATE_STATUS=$(echo "$curr_state" | jq -r '.status // "idle"')
+        STATE_TARGET=$(echo "$curr_state" | jq -r '.target // 0')
+        STATE_TOTAL=$(echo "$curr_state" | jq -r '.total // 0')
     fi
 }
 
@@ -178,14 +192,10 @@ toggle_ui() {
 
 get_waybar_status() {
     local mode="${1:-bar}"
-    local curr_state
-    curr_state=$(read_state)
-    local st
-    st=$(echo "$curr_state" | jq -r '.status // "idle"')
-    local tgt
-    tgt=$(echo "$curr_state" | jq -r '.target // 0')
-    local tot
-    tot=$(echo "$curr_state" | jq -r '.total // 0')
+    parse_state
+    local st="$STATE_STATUS"
+    local tgt="$STATE_TARGET"
+    local tot="$STATE_TOTAL"
 
     if [ "$st" = "running" ]; then
         local now
@@ -228,14 +238,10 @@ get_waybar_status() {
 }
 
 get_json_state() {
-    local curr_state
-    curr_state=$(read_state)
-    local st
-    st=$(echo "$curr_state" | jq -r '.status // "idle"')
-    local tgt
-    tgt=$(echo "$curr_state" | jq -r '.target // 0')
-    local tot
-    tot=$(echo "$curr_state" | jq -r '.total // 0')
+    parse_state
+    local st="$STATE_STATUS"
+    local tgt="$STATE_TARGET"
+    local tot="$STATE_TOTAL"
     local now
     now=$(get_now)
     local remaining=0

@@ -33,20 +33,47 @@ current_status = "Stopped"
 status_changed = threading.Event()
 is_fullscreen = False
 
+_hypr_sock_cache = None
+
+def get_hypr_socket(name=".socket.sock"):
+    global _hypr_sock_cache
+    if name == ".socket.sock" and _hypr_sock_cache and os.path.exists(_hypr_sock_cache):
+        return _hypr_sock_cache
+    sig = os.environ.get("HYPRLAND_INSTANCE_SIGNATURE")
+    if not sig:
+        run_dir = f"/run/user/{os.getuid()}/hypr"
+        if os.path.exists(run_dir):
+            entries = os.listdir(run_dir)
+            if entries:
+                sig = entries[0]
+    if sig:
+        candidate = f"/run/user/{os.getuid()}/hypr/{sig}/{name}"
+        if os.path.exists(candidate):
+            if name == ".socket.sock":
+                _hypr_sock_cache = candidate
+            return candidate
+    return None
+
 def check_fullscreen():
-    try:
-        res = subprocess.run(
-            ["hyprctl", "activewindow", "-j"],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            text=True,
-            timeout=0.2
-        )
-        if res.returncode == 0 and res.stdout.strip():
-            data = json.loads(res.stdout)
-            return bool(data.get("fullscreen", 0) > 0 or data.get("fullscreenClient", 0) > 0)
-    except Exception:
-        pass
+    sock_path = get_hypr_socket(".socket.sock")
+    if sock_path:
+        try:
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+                s.settimeout(0.2)
+                s.connect(sock_path)
+                s.sendall(b"j/activewindow")
+                chunks = []
+                while True:
+                    chunk = s.recv(4096)
+                    if not chunk:
+                        break
+                    chunks.append(chunk)
+                raw = b"".join(chunks).decode("utf-8", errors="ignore").strip()
+                if raw:
+                    data = json.loads(raw)
+                    return bool(data.get("fullscreen", 0) > 0 or data.get("fullscreenClient", 0) > 0)
+        except Exception:
+            pass
     return False
 
 def get_playerctl_status():
@@ -98,7 +125,39 @@ def player_monitor():
                 if current_status != new_st:
                     current_status = new_st
                     status_changed.set()
-            time.sleep(1)
+            time.sleep(2)
+
+def hypr_event_monitor():
+    """Event-driven fullscreen tracker via Hyprland .socket2.sock (zero polling)."""
+    global running, is_fullscreen
+    while running:
+        sock2 = get_hypr_socket(".socket2.sock")
+        if not sock2:
+            time.sleep(2)
+            continue
+        try:
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+                s.connect(sock2)
+                s.settimeout(2.0)
+                buf = ""
+                while running:
+                    try:
+                        chunk = s.recv(4096)
+                        if not chunk:
+                            break
+                        buf += chunk.decode("utf-8", errors="ignore")
+                        while "\n" in buf:
+                            line, buf = buf.split("\n", 1)
+                            if line.startswith(("fullscreen>>", "activewindowv2>>", "workspace>>", "focusedmon>>")):
+                                cur_fs = check_fullscreen()
+                                with state_lock:
+                                    if is_fullscreen != cur_fs:
+                                        is_fullscreen = cur_fs
+                                        status_changed.set()
+                    except socket.timeout:
+                        continue
+        except Exception:
+            time.sleep(2)
 
 def periodic_verifier():
     global current_status, running, is_fullscreen
@@ -106,25 +165,14 @@ def periodic_verifier():
     last_fs = check_fullscreen()
     with state_lock:
         is_fullscreen = last_fs
+    t_hypr = threading.Thread(target=hypr_event_monitor, daemon=True)
+    t_hypr.start()
     while running:
-        time.sleep(0.5)
+        time.sleep(5)
         cur_manual = os.path.exists(MANUAL_PAUSE_FILE)
         if cur_manual != last_manual:
             last_manual = cur_manual
             status_changed.set()
-        
-        cur_fs = check_fullscreen()
-        if cur_fs != last_fs:
-            last_fs = cur_fs
-            with state_lock:
-                is_fullscreen = cur_fs
-            status_changed.set()
-
-        st = get_playerctl_status()
-        with state_lock:
-            if current_status != st:
-                current_status = st
-                status_changed.set()
 
 def main():
     global running, current_status

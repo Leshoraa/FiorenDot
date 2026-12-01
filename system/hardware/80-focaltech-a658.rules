@@ -1,0 +1,2 @@
+# FocalTech FT9366 / Realtek RTS5811 Fingerprint Sensor (2808:a658)
+SUBSYSTEM=="usb", ATTR{idVendor}=="2808", ATTR{idProduct}=="a658", ATTR{power/control}="on", ATTR{power/autosuspend}="-1", MODE="0660", ENV{LIBFPRINT_DRIVER}="FocalTech Systems Co., Ltd Fingerprint"

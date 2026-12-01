@@ -1,0 +1,51 @@
+# Minimalist Tuigreet Configuration (leviola)
+# Synced with Wallust VT palette (/etc/greetd/tuigreet-palette)
+
+[session]
+sessions_dirs = ["/usr/share/wayland-sessions"]
+
+[display]
+show_time = true
+time_format = "%a, %d %b   %H:%M"
+show_title = false
+battery = false
+issue = false
+
+[remember]
+default_user = "fioren"
+username = true
+user_session = true
+
+[secret]
+mode = "characters"
+characters = "*"
+
+[layout]
+width = 44
+window_padding = 1
+container_padding = 1
+prompt_padding = 1
+
+[layout.widgets]
+time_position = "top"
+status_position = "bottom"
+
+[layout.widgets.status_bar]
+show_reset = true
+show_session = true
+show_power = true
+show_background = false
+show_session_status = true
+show_caps_lock = true
+
+[theme]
+border = "darkgray"
+container = "black"
+text = "white"
+time = "blue"
+greet = "blue"
+prompt = "blue"
+input = "white"
+action = "gray"
+button = "blue"
+title = "blue"

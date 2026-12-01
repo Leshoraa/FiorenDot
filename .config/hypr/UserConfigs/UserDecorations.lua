@@ -41,7 +41,7 @@ hl.config({
 
     decoration = {
         rounding = 6,
-        active_opacity = 0.95,
+        active_opacity = 1.0,
         inactive_opacity = 1.0,
         fullscreen_opacity = 1.0,
         dim_inactive = true,
@@ -58,12 +58,12 @@ hl.config({
 
         blur = {
             enabled = true,
-            size = 6,
-            passes = 2,
+            size = 4,
+            passes = 1,
             ignore_opacity = true,
             new_optimizations = true,
             special = true,
-            popups = true,
+            popups = false,
         },
     },
 

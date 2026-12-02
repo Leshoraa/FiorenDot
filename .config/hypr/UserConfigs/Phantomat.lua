@@ -49,13 +49,32 @@ end
 hl.config({
     plugin = {
         spatialoverview = {
-            layout = "grid",
+            layout = "orbital",
             scale = 0.36,
 
             animation = {
                 enabled = true,
                 speed = 6.0,
                 bezier = "wind",
+            },
+
+            orbital = {
+                orbit_gap = 40.0,
+                orbit_speed = 14.0,
+                star_kepler = 1.0,
+                inclination = 0.0,
+                settle_rate = 5.0,
+                orbit_thickness = 1.5,
+                orbit_opacity = 0.45,
+                orbit_color = "auto",
+                orbit_glow = true,
+                orbit_glow_width = 6.0,
+                orbit_glow_opacity = 0.14,
+                pitch = 42.0,
+                yaw = 18.0,
+                mode_3d = false,
+                focus_fit_ratio = 0.85,
+                group_by_workspace = false,
             },
 
             input = {
@@ -100,34 +119,56 @@ local mainMod = "SUPER"
 
 local scriptsDir = os.getenv("HOME") .. "/.config/hypr/scripts"
 
+local function ov_dispatch(name, arg)
+    if hl.plugin and hl.plugin.spatialoverview and hl.plugin.spatialoverview._dispatch then
+        return pcall(hl.plugin.spatialoverview._dispatch, name, arg)
+    end
+    return false
+end
+
 hl.unbind("ALT + tab")
 hl.bind("ALT + tab", function()
-    pcall(hl.plugin.spatialoverview.overview, "toggle all")
+    ov_dispatch("overview", "toggle all")
 end, { description = "Toggle Spatial Overview" })
 
 hl.unbind(mainMod .. " + ALT + SPACE")
 hl.unbind(mainMod .. " + ALT + space")
 hl.bind(mainMod .. " + ALT + space", function()
-    pcall(hl.plugin.spatialoverview.overview, "toggle all")
+    ov_dispatch("overview", "toggle all")
 end, { description = "Toggle Spatial Overview" })
 
 hl.unbind(mainMod .. " + ALT + left")
 hl.unbind(mainMod .. " + ALT + right")
 hl.unbind(mainMod .. " + ALT + up")
 hl.unbind(mainMod .. " + ALT + down")
-hl.bind(mainMod .. " + ALT + left",  function() pcall(hl.plugin.spatialoverview.navigate, "left") end,  { description = "Navigate Left" })
-hl.bind(mainMod .. " + ALT + right", function() pcall(hl.plugin.spatialoverview.navigate, "right") end, { description = "Navigate Right" })
-hl.bind(mainMod .. " + ALT + up",    function() pcall(hl.plugin.spatialoverview.navigate, "up") end,    { description = "Navigate Up" })
-hl.bind(mainMod .. " + ALT + down",  function() pcall(hl.plugin.spatialoverview.navigate, "down") end,  { description = "Navigate Down" })
+hl.bind(mainMod .. " + ALT + left",  function() ov_dispatch("navigate", "left") end,  { description = "Navigate Left" })
+hl.bind(mainMod .. " + ALT + right", function() ov_dispatch("navigate", "right") end, { description = "Navigate Right" })
+hl.bind(mainMod .. " + ALT + up",    function() ov_dispatch("navigate", "up") end,    { description = "Navigate Up" })
+hl.bind(mainMod .. " + ALT + down",  function() ov_dispatch("navigate", "down") end,  { description = "Navigate Down" })
 
-hl.bind(mainMod .. " + equal", function() pcall(hl.plugin.spatialoverview.canvas, "zoom in") end,  { description = "Zoom In Overview" })
-hl.bind(mainMod .. " + plus",  function() pcall(hl.plugin.spatialoverview.canvas, "zoom in") end,  { description = "Zoom In Overview" })
-hl.bind(mainMod .. " + minus", function() pcall(hl.plugin.spatialoverview.canvas, "zoom out") end, { description = "Zoom Out Overview" })
-hl.bind(mainMod .. " + 0",     function() pcall(hl.plugin.spatialoverview.canvas, "fit") end,      { description = "Fit All on Overview" })
+hl.bind(mainMod .. " + equal",         function() ov_dispatch("canvas", "zoom 1.07") end,  { repeating = true, description = "Zoom In Overview (Smooth Hold)" })
+hl.bind(mainMod .. " + SHIFT + equal", function() ov_dispatch("canvas", "zoom 1.07") end,  { repeating = true, description = "Zoom In Overview (Smooth Hold)" })
+hl.bind(mainMod .. " + plus",          function() ov_dispatch("canvas", "zoom 1.07") end,  { repeating = true, description = "Zoom In Overview (Smooth Hold)" })
+hl.bind(mainMod .. " + SHIFT + plus",  function() ov_dispatch("canvas", "zoom 1.07") end,  { repeating = true, description = "Zoom In Overview (Smooth Hold)" })
+hl.bind(mainMod .. " + KP_Add",        function() ov_dispatch("canvas", "zoom 1.07") end,  { repeating = true, description = "Zoom In Overview (Smooth Hold)" })
+hl.bind(mainMod .. " + minus",         function() ov_dispatch("canvas", "zoom 0.935") end, { repeating = true, description = "Zoom Out Overview (Smooth Hold)" })
+hl.bind(mainMod .. " + SHIFT + minus", function() ov_dispatch("canvas", "zoom 0.935") end, { repeating = true, description = "Zoom Out Overview (Smooth Hold)" })
+hl.bind(mainMod .. " + KP_Subtract",   function() ov_dispatch("canvas", "zoom 0.935") end, { repeating = true, description = "Zoom Out Overview (Smooth Hold)" })
+hl.bind(mainMod .. " + 0",             function() ov_dispatch("canvas", "fit") end,        { description = "Fit All on Overview" })
 
 hl.unbind(mainMod .. " + SHIFT + A")
 hl.bind(mainMod .. " + SHIFT + A", function()
-    if not pcall(hl.plugin.spatialoverview.canvas, "arrange") then
+    if not ov_dispatch("canvas", "arrange") then
         hl.dispatch(hl.dsp.exec_cmd(scriptsDir .. "/Animations.sh"))
     end
-end, { description = "Arrange canvas or open animations menu" })
+end, { description = "Arrange canvas/orbital or open animations menu" })
+
+-- Orbital mode actions (Progressive ORBITAL controls)
+hl.unbind(mainMod .. " + ALT + Return")
+hl.unbind(mainMod .. " + ALT + S")
+hl.unbind(mainMod .. " + ALT + D")
+hl.unbind(mainMod .. " + ALT + M")
+hl.bind(mainMod .. " + ALT + Return", function() ov_dispatch("orbital", "swap") end,   { description = "Orbital: Make selected window the Planet" })
+hl.bind(mainMod .. " + ALT + S",      function() ov_dispatch("orbital", "star") end,   { description = "Orbital: Toggle Planet <-> Star (concentric rings)" })
+hl.bind(mainMod .. " + ALT + D",      function() ov_dispatch("orbital", "detach") end, { description = "Orbital: Detach / re-attach satellite orbit" })
+hl.bind(mainMod .. " + ALT + M",      function() ov_dispatch("orbital", "mode") end,   { description = "Orbital: Toggle 2D Space <-> 3D Perspective" })

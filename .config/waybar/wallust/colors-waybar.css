@@ -2,28 +2,28 @@
 /* Modified by: Fioren (@Leshoraa) */
  /* wallust template - colors-waybar */
 
- @define-color foreground #EDE8E8;
- @define-color background #1C1010;
- @define-color background-alt rgba(28,16,16,0.45);
- @define-color cursor #EDE8E8;
+ @define-color foreground #EAECEF;
+ @define-color background #111215;
+ @define-color background-alt rgba(17,18,21,0.45);
+ @define-color cursor #EAECEF;
  
- @define-color primary #C49993;
- @define-color secondary #D9B0A4;
- @define-color yellow #D9B4AA;
+ @define-color primary #C4C8D2;
+ @define-color secondary #A8AEBC;
+ @define-color yellow #DFE2E8;
 
- @define-color color0 #1C1010;
- @define-color color1 #C49993;
- @define-color color2 #A3A1BC;
- @define-color color3 #BD9C93;
- @define-color color4 #B99E92;
- @define-color color5 #A89EC3;
- @define-color color6 #B5AAD1;
- @define-color color7 #EDE8E8;
- @define-color color8 #4F3D3C;
- @define-color color9 #D9AAA5;
- @define-color color10 #574D4C;
- @define-color color11 #D9B4AA;
- @define-color color12 #C49993;
- @define-color color13 #D9B0A4;
- @define-color color14 #C2B6E0;
- @define-color color15 #EDE8E8;
+ @define-color color0 #111215;
+ @define-color color1 #B8BCC6;
+ @define-color color2 #9EA4B2;
+ @define-color color3 #D2D5DD;
+ @define-color color4 #B0B6C4;
+ @define-color color5 #C0C4CF;
+ @define-color color6 #CFD3DC;
+ @define-color color7 #EAECEF;
+ @define-color color8 #383B44;
+ @define-color color9 #CBD0DA;
+ @define-color color10 #464A55;
+ @define-color color11 #DFE2E8;
+ @define-color color12 #C4C8D2;
+ @define-color color13 #A8AEBC;
+ @define-color color14 #E2E5EC;
+ @define-color color15 #EAECEF;

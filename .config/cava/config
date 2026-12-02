@@ -223,7 +223,7 @@
 
 # SDL and sdl_glsl only support hex code colors, these are the default:
 ; background = '#111111'
-foreground = '#C49993'
+foreground = '#C4C8D2'
 
 # these are default
 # Gradient mode, only hex defined colors are supported,
@@ -234,14 +234,14 @@ foreground = '#C49993'
 
 ; gradient = 0
 ; gradient_count = 0
-gradient_color_1 = '#B99E92'
-gradient_color_2 = '#B99E92'
-gradient_color_3 = '#B99E92'
-gradient_color_4 = '#B99E92'
-gradient_color_5 = '#B99E92'
-gradient_color_6 = '#B99E92'
-gradient_color_7 = '#B99E92'
-gradient_color_8 = '#B99E92'
+gradient_color_1 = '#B0B6C4'
+gradient_color_2 = '#B0B6C4'
+gradient_color_3 = '#B0B6C4'
+gradient_color_4 = '#B0B6C4'
+gradient_color_5 = '#B0B6C4'
+gradient_color_6 = '#B0B6C4'
+gradient_color_7 = '#B0B6C4'
+gradient_color_8 = '#B0B6C4'
 
 
 #; gradient = 1
@@ -249,14 +249,14 @@ gradient_color_8 = '#B99E92'
 # for wallust
 gradient = 0
 gradient_count = 0
-gradient_color_1 = '#B99E92'
-gradient_color_2 = '#B99E92'
-gradient_color_3 = '#B99E92'
-gradient_color_4 = '#B99E92'
-gradient_color_5 = '#B99E92'
-gradient_color_6 = '#B99E92'
-gradient_color_7 = '#B99E92'
-gradient_color_8 = '#B99E92'
+gradient_color_1 = '#B0B6C4'
+gradient_color_2 = '#B0B6C4'
+gradient_color_3 = '#B0B6C4'
+gradient_color_4 = '#B0B6C4'
+gradient_color_5 = '#B0B6C4'
+gradient_color_6 = '#B0B6C4'
+gradient_color_7 = '#B0B6C4'
+gradient_color_8 = '#B0B6C4'
 
 
 [smoothing]

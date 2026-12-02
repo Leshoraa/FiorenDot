@@ -1,35 +1,22 @@
 /* ---- 💫 https://github.com/JaKooLit 💫 ---- */
-/* Main Config - For Keybinds generation */
+/* Keybinds Config - Borderless Editorial (Matching Fio.rasi) */
 
 @import "~/.config/rofi/config.rasi"
 
 window {
-  width:                      1132px;
-  height:                     512px;
-  background-image:           url("~/.config/rofi/.shadow_1080x460.png", both);
+    width:                      872px;
+    height:                     492px;
+    background-image:           url("~/.config/rofi/.shadow_820x440.png", both);
 }
 
-/* ---- Entry ---- */
 entry {
-  expand:                     true;
-  placeholder:                " 󰌌  Search Keybinds";
+    expand:                     true;
+    placeholder:                "Search keybinds...";
 }
 
-/* ---- Listbox ---- */
-listbox {
-  padding:                    20px 18px;
-}
-
-/* ---- Listview ---- */
 listview {
-  columns:                    1;
-  lines:                      9;
-  spacing:                    7px;
-  cycle:                      true;
-}
-
-/* ---- Elements ---- */
-element {
-  padding:                    10px 14px;
-  children:                   [ "element-text" ];
+    columns:                    1;
+    lines:                      10;
+    spacing:                    4px;
+    cycle:                      true;
 }

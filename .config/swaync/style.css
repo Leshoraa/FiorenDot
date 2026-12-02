@@ -443,10 +443,79 @@ scale:hover slider {
 }
 
 .notification-content .body {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: normal;
-    color: alpha(@foreground, 0.9);
-    margin-top: 6px;
+    color: alpha(@foreground, 0.92);
+    margin-top: 5px;
+}
+
+.notification-content .text-box label {
+    filter: none;
+}
+
+/* GROUPED NOTIFICATIONS */
+.notification-group {
+    transition: opacity 200ms ease-in-out;
+    margin: 3px 0px;
+    padding: 0px;
+}
+
+.notification-group .notification-group-headers {
+    margin: 4px 16px 6px 16px;
+    color: @text-color;
+}
+
+.notification-group .notification-group-headers .notification-group-icon {
+    color: @primary;
+    -gtk-icon-size: 20px;
+    margin-right: 8px;
+}
+
+.notification-group .notification-group-headers .notification-group-header {
+    font-size: 13px;
+    font-weight: bold;
+    color: @primary;
+}
+
+.notification-group .notification-group-buttons {
+    margin: 4px 16px 6px 16px;
+    color: @text-color;
+}
+
+.notification-group .notification-group-buttons button {
+    background: alpha(@primary, 0.12);
+    border: 1px solid alpha(@primary, 0.25);
+    box-shadow: none;
+    color: @primary;
+    border-radius: 8px;
+    padding: 2px 8px;
+    margin-left: 6px;
+    min-width: 24px;
+    min-height: 24px;
+}
+
+.notification-group .notification-group-buttons button:hover {
+    background: alpha(@primary, 0.28);
+    border-color: @primary;
+    color: @foreground;
+}
+
+.notification-group.collapsed.not-expanded {
+    opacity: 0.45;
+}
+
+.notification-group.collapsed .notification-row .notification {
+    background: alpha(mix(@background, #080814, 0.75), 0.98);
+}
+
+.notification-group.collapsed .notification-row:not(:last-child) .notification-action,
+.notification-group.collapsed .notification-row:not(:last-child) .notification-default-action {
+    opacity: 0;
+}
+
+.notification-group.collapsed:hover .notification-row:not(:only-child) .notification {
+    background: alpha(mix(@background, #080814, 0.65), 0.99);
+    border-color: @primary;
 }
 
 /* Close button */

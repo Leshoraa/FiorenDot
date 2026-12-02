@@ -24,7 +24,7 @@
   "keyboard-shortcuts": false,
   "image-visibility": "never",
   "notification-icon-size": 52,
-  "notification-grouping": false,
+  "notification-grouping": true,
   "transition-time": 300,
   "hide-on-clear": false,
   "hide-on-action": true,
@@ -96,7 +96,7 @@
         },
         {
           "label": "󰈊  Color Picker",
-          "command": "hyprpicker -a"
+          "command": "sh -c 'swaync-client -cp && sleep 0.35 && hyprpicker -a'"
         },
         {
           "label": "  Screenshot",
@@ -126,7 +126,7 @@
       "button-text": "Clear "
     },
     "notifications": {
-      "vexpand": false
+      "vexpand": true
     }
   }
 }

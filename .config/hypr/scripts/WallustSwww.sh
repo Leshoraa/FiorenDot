@@ -114,7 +114,7 @@ apply_palette_and_ui() {
   local sh_key="${shadow_hex#\#}"
   mkdir -p "$sh_cache_dir"
   local spec key cw ch rx ry
-  for spec in "880x460:932:512:905:484" "890x424:942:476:915:448" "1080x460:1132:512:1105:484"; do
+  for spec in "540x360:592:412:565:384" "740x340:792:392:765:364" "780x400:832:452:805:424" "820x440:872:492:845:464"; do
     IFS=':' read -r key cw ch rx ry <<< "$spec"
     local sh_cache="$sh_cache_dir/${sh_key}_${key}_v3.png"
     local sh_target="$HOME/.config/rofi/.shadow_${key}.png"

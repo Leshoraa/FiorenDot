@@ -1,105 +1,78 @@
 /* ---- 💫 https://github.com/JaKooLit 💫 ---- */
-/* Main Config (wallpaper) - Split 1:1 Preview + Floating Search matching App Launcher */
+/* Wallpaper Selector - Borderless Editorial Grid (Matching Fio.rasi) */
 
 @import "~/.config/rofi/config.rasi"
 
-/* ---- Configuration ---- */
 configuration {
-  modi:                       "drun";
-  show-icons:                 true;
+    modi:                       "drun";
+    show-icons:                 true;
 }
 
 window {
-  width:                      942px;
-  height:                     476px;
-  background-image:           url("~/.config/rofi/.shadow_890x424.png", both);
+    width:                      832px;
+    height:                     452px;
+    background-image:           url("~/.config/rofi/.shadow_780x400.png", both);
 }
 
-imagebox {
-  width:                      424px;
-  height:                     424px;
-  expand:                     false;
+mainbox {
+    orientation:                vertical;
+    spacing:                    16px;
+    children:                   [ "inputbar", "listview" ];
 }
 
-listbox {
-  width:                      466px;
-  expand:                     false;
-  padding:                    18px;
-}
-
-/* ---- Entry ---- */
 entry {
-  expand:                     true;
-  placeholder:                " 󰸉  Search / Choose Wallpaper";
-  horizontal-align:           0.0;
+    expand:                     true;
+    placeholder:                "Search wallpaper...";
+    horizontal-align:           0.0;
 }
 
-/* ---- Listview (3 Rows x 2 Columns) ---- */
+/* ---- Listview (2 Rows x 3 Columns) ---- */
 listview {
-  columns:                    2;
-  lines:                      3;
-  spacing:                    14px;
-  padding:                    0px;
-  flow:                       horizontal;
-  fixed-width:                true;
-  fixed-height:               true;
-  cycle:                      true;
+    columns:                    3;
+    lines:                      2;
+    spacing:                    14px;
+    padding:                    0px;
+    flow:                       horizontal;
+    dynamic:                    false;
+    fixed-width:                true;
+    fixed-height:               true;
+    cycle:                      true;
 }
 
-/* ---- Element ---- */
+/* ---- Element (Clean Thumbnail + Bottom Accent Underline) ---- */
 element {
-  orientation:                vertical;
-  padding:                    0px;
-  spacing:                    0px;
-  border-radius:              10px;
-  border:                     2px;
-  border-color:               transparent;
-  background-color:           transparent;
-  children:                   [ "element-icon" ];
-  cursor:                     pointer;
+    orientation:                vertical;
+    padding:                    0px 0px 6px 0px;
+    spacing:                    0px;
+    border-radius:              0px;
+    border:                     0px 0px 2px 0px;
+    border-color:               transparent;
+    background-color:           transparent;
+    children:                   [ "element-icon" ];
+    cursor:                     pointer;
 }
 
-element normal.normal {
-  border-color:               transparent;
-  background-color:           transparent;
-}
-
-element normal.active {
-  border-color:               transparent;
-  background-color:           transparent;
-}
-
-element alternate.normal {
-  border-color:               transparent;
-  background-color:           transparent;
-}
-
+element normal.normal,
+element normal.active,
+element alternate.normal,
 element alternate.active {
-  border-color:               transparent;
-  background-color:           transparent;
+    border-color:               transparent;
+    background-color:           transparent;
 }
 
-element selected.normal {
-  border:                     2px;
-  border-color:               var(selected);
-  background-color:           transparent;
-}
-
+element selected.normal,
 element selected.active {
-  border:                     2px;
-  border-color:               var(selected);
-  background-color:           transparent;
+    border:                     0px 0px 2px 0px;
+    border-color:               var(selected);
+    background-color:           transparent;
 }
 
 element-icon {
-  size:                       204px;
-  margin:                     -45px 0px;
-  cursor:                     inherit;
-  horizontal-align:           0.5;
-  vertical-align:             0.5;
-  border-radius:              8px;
-}
-
-element-text {
-  enabled:                    false;
+    enabled:                    true;
+    size:                       220px;
+    margin:                     -45px 0px;
+    cursor:                     inherit;
+    horizontal-align:           0.5;
+    vertical-align:             0.5;
+    border-radius:              10px;
 }

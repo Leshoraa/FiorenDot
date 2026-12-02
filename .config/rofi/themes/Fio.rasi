@@ -1,6 +1,6 @@
 /* =======================================================
- *   FIO x HYURA — Custom Rofi Base Theme
- *   Compatible with ClipManager, WallpaperSelect, Emoji, etc.
+ *   FIO x HYURA — Borderless Editorial Rofi Base Theme
+ *   Clean frosted-glass panel, accent-line selection, no cards/outlines
  * ======================================================= */
 
 configuration {
@@ -28,8 +28,9 @@ configuration {
     active:                     @color11;
     urgent:                     @color13;
 
-    text-selected:              @color0;
+    text-selected:              @foreground;
     text-color:                 @foreground;
+    text-muted:                 rgba(232, 233, 238, 0.55);
     border-color:               @selected;
 }
 
@@ -45,57 +46,43 @@ window {
     border-radius:              0px;
     location:                   center;
     anchor:                     center;
-    width:                      932px;
-    height:                     512px;
+    width:                      592px;
+    height:                     412px;
     background-color:           transparent;
-    background-image:           url("~/.config/rofi/.shadow_880x460.png", both);
+    background-image:           url("~/.config/rofi/.shadow_540x360.png", both);
     children:                   [ "mainbox" ];
 }
 
-/* ---- Main Container (880x460 Card) ---- */
+/* ---- Main Container (Frosted-Glass Card) ---- */
 mainbox {
     enabled:                    true;
-    orientation:                horizontal;
-    spacing:                    0px;
-    padding:                    0px;
-    border-radius:              16px;
-    background-color:           @surface;
-    children:                   [ "imagebox", "listbox" ];
-}
-
-/* ---- Left Panel: 1:1 Wallpaper Preview + Floating Search ---- */
-imagebox {
-    enabled:                    true;
-    width:                      460px;
-    height:                     460px;
-    expand:                     false;
     orientation:                vertical;
-    padding:                    18px;
-    border-radius:              16px 0px 0px 16px;
-    background-color:           transparent;
-    background-image:           url("~/.config/rofi/.current_wallpaper_square.png", both);
-    children:                   [ "inputbar", "dummy" ];
+    spacing:                    14px;
+    padding:                    22px 24px;
+    border-radius:              14px;
+    background-color:           rgba(18, 20, 26, 0.75);
+    children:                   [ "inputbar", "listview" ];
 }
 
-/* ---- Right Panel: List Content ---- */
-listbox {
-    enabled:                    true;
-    spacing:                    0px;
-    padding:                    22px 18px;
-    background-color:           transparent;
-    orientation:                vertical;
-    children:                   [ "listview" ];
-}
-
-/* ---- Search Inputbar (Floating over imagebox) ---- */
+/* ---- Minimal Search Inputbar ---- */
 inputbar {
     enabled:                    true;
     spacing:                    10px;
-    padding:                    10px 16px;
-    border:                     0px;
-    border-radius:              10px;
-    background-color:           @search-bg;
-    children:                   [ "entry" ];
+    padding:                    4px 6px 12px 6px;
+    border:                     0px 0px 1px 0px;
+    border-color:               rgba(255, 255, 255, 0.08);
+    border-radius:              0px;
+    background-color:           transparent;
+    children:                   [ "textbox-prompt", "entry" ];
+}
+
+textbox-prompt {
+    enabled:                    true;
+    expand:                     false;
+    str:                        ">";
+    background-color:           transparent;
+    text-color:                 @selected;
+    vertical-align:             0.5;
 }
 
 entry {
@@ -103,8 +90,8 @@ entry {
     background-color:           transparent;
     text-color:                 @foreground;
     cursor:                     text;
-    placeholder:                "  Search";
-    placeholder-color:          rgba(255, 255, 255, 0.50);
+    placeholder:                "Search apps...";
+    placeholder-color:          rgba(232, 233, 238, 0.40);
     vertical-align:             0.5;
 }
 
@@ -117,68 +104,81 @@ mode-switcher {
 listview {
     enabled:                    true;
     columns:                    1;
-    lines:                      9;
+    lines:                      8;
     cycle:                      true;
     dynamic:                    true;
     scrollbar:                  false;
     layout:                     vertical;
     reverse:                    false;
-    fixed-height:               true;
+    fixed-height:               false;
     fixed-columns:              true;
-    spacing:                    7px;
+    spacing:                    4px;
     padding:                    0px;
     background-color:           transparent;
     border:                     0px;
 }
 
-/* ---- Item Elements ---- */
+/* ---- Item Elements (Accent-Line Editorial) ---- */
 element {
     enabled:                    true;
     orientation:                horizontal;
     spacing:                    12px;
     padding:                    9px 14px;
-    border-radius:              10px;
+    border:                     0px 0px 0px 2px;
+    border-color:               transparent;
+    border-radius:              0px;
     background-color:           transparent;
     cursor:                     pointer;
-    children:                   [ "element-icon", "element-text" ];
+    children:                   [ "element-text" ];
 }
 
 element normal.normal {
     background-color:           transparent;
-    text-color:                 @foreground;
+    text-color:                 @text-muted;
+    border-color:               transparent;
 }
 
 element normal.urgent {
-    background-color:           @urgent;
-    text-color:                 @color0;
+    background-color:           transparent;
+    text-color:                 @urgent;
+    border-color:               transparent;
 }
 
 element normal.active {
-    background-color:           @active;
-    text-color:                 @color0;
+    background-color:           transparent;
+    text-color:                 @active;
+    border-color:               transparent;
 }
 
 element selected.normal {
-    background-color:           @selected;
-    text-color:                 @color0;
+    background-color:           rgba(255, 255, 255, 0.03);
+    text-color:                 @foreground;
+    border:                     0px 0px 0px 2px;
+    border-color:               @selected;
 }
 
 element selected.urgent {
-    background-color:           @selected;
-    text-color:                 @color0;
+    background-color:           rgba(255, 255, 255, 0.03);
+    text-color:                 @urgent;
+    border:                     0px 0px 0px 2px;
+    border-color:               @urgent;
 }
 
 element selected.active {
-    background-color:           @selected;
-    text-color:                 @color0;
+    background-color:           rgba(255, 255, 255, 0.03);
+    text-color:                 @foreground;
+    border:                     0px 0px 0px 2px;
+    border-color:               @selected;
 }
 
 element alternate.normal {
     background-color:           transparent;
-    text-color:                 @foreground;
+    text-color:                 @text-muted;
+    border-color:               transparent;
 }
 
 element-icon {
+    enabled:                    false;
     background-color:           transparent;
     text-color:                 inherit;
     size:                       22px;
@@ -196,7 +196,7 @@ element-text {
 
 element-text selected {
     background-color:           transparent;
-    text-color:                 @color0;
+    text-color:                 @foreground;
 }
 
 /* ---- Helpers ---- */
@@ -214,8 +214,8 @@ message {
 textbox {
     margin:                     6px 0px;
     padding:                    8px;
-    border-radius:              10px;
-    background-color:           @background-alt;
+    border-radius:              8px;
+    background-color:           rgba(255, 255, 255, 0.04);
     text-color:                 @foreground;
     vertical-align:             0.5;
     horizontal-align:           0.0;

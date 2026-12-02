@@ -1,9 +1,9 @@
 add_newline = true
 
 format = """
-[╭─](10)[](14)\
+[╭─](10)[](12)\
 $os\
-[](bg:10 fg:14)\
+[](bg:10 fg:12)\
 $directory\
 [](fg:10)\
 $fill\
@@ -18,7 +18,7 @@ symbol = " "
 
 [os]
 disabled = false
-style = "bg:14 fg:0"
+style = "bg:12 fg:0"
 symbols.Arch = "   "
 
 [directory]
@@ -32,7 +32,7 @@ read_only = " 󰌾 "
 "~" = " ~"
 
 [character]
-success_symbol = "[❯](bold 14)"
+success_symbol = "[❯](bold 12)"
 error_symbol = "[❯](bold red)"
 
 # Kapsul status ujung kanan
@@ -50,9 +50,9 @@ map_symbol = true
 
 [profiles]
 transient = """
-[╭─](10)[](14)\
+[╭─](10)[](12)\
 $os\
-[](bg:10 fg:14)\
+[](bg:10 fg:12)\
 $directory\
 [](fg:10)
 [╰─](10)$character"""

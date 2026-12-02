@@ -43,7 +43,7 @@ while true; do
             # Control-Delete -> delete entry
             cliphist delete <<<"$result"
             if [[ "$result" =~ ^([0-9]+)[[:space:]] ]]; then
-                rm -f "$HOME/.cache/cliphist_thumbs/${BASH_REMATCH[1]}_square.png"
+                rm -f "$HOME/.cache/cliphist_thumbs/${BASH_REMATCH[1]}_16x10.png" "$HOME/.cache/cliphist_thumbs/${BASH_REMATCH[1]}_square.png"
             fi
             ;;
         11)

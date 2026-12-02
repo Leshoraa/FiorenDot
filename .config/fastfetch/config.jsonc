@@ -7,7 +7,7 @@
             "right": 6
         },
         "color": {
-            "1": "bright_cyan" 
+            "1": "bright_blue" 
         }
     },
     "display": {
@@ -16,7 +16,7 @@
     "modules": [
         {
             "type": "custom",
-            "format": " \u001b[38;5;14m : I am ...\u001b[0m"
+            "format": " \u001b[38;5;12m : I am ...\u001b[0m"
         },
         {
             "type": "custom",
@@ -25,33 +25,33 @@
         {
             "type": "os",
             "key": "  󰣇 OS",
-            "keyColor": "cyan"
+            "keyColor": "bright_blue"
         },
         {
             "type": "kernel",
             "key": "  󰒋 Kernel",
-            "keyColor": "cyan"
+            "keyColor": "bright_blue"
         },
         {
             "type": "packages",
             "key": "  󰏖 Packages",
-            "keyColor": "cyan"
+            "keyColor": "bright_blue"
         },
         {
             "type": "display",
             "key": "  󰹑 Display",
             "format": "{1}x{2}, {3} Hz",
-            "keyColor": "cyan"
+            "keyColor": "bright_blue"
         },
         {
             "type": "terminal",
             "key": "  󰆍 Terminal",
-            "keyColor": "cyan"
+            "keyColor": "bright_blue"
         },
         {
             "type": "wm",
             "key": "  󱂬 WM",
-            "keyColor": "cyan"
+            "keyColor": "bright_blue"
         },
         {
             "type": "custom",
@@ -70,23 +70,23 @@
         {
             "type": "cpu",
             "key": "  󰻠 CPU",
-            "keyColor": "cyan"
+            "keyColor": "bright_blue"
         },
         {
             "type": "custom",
             "key": "  󰢮 GPU",
-            "keyColor": "cyan",
+            "keyColor": "bright_blue",
             "format": "Radeon Vega Series"
         },
         {
             "type": "memory",
             "key": "  󰍛 Memory",
-            "keyColor": "cyan"
+            "keyColor": "bright_blue"
         },
         {
             "type": "uptime",
             "key": "  󰔟 Uptime",
-            "keyColor": "cyan"
+            "keyColor": "bright_blue"
         },
         {
             "type": "custom",

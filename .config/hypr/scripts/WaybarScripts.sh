@@ -18,7 +18,7 @@ files=$(grep -E '^\s*M\.files\s*=' "$config_file" | sed -E 's/^\s*M\.files\s*=\s
 
 # Fallback defaults if empty
 term=${term:-kitty}
-files=${files:-thunar}
+files=${files:-pcmanfm-qt}
 
 # Execute accordingly based on the passed argument
 if [[ "$1" == "--btop" ]]; then

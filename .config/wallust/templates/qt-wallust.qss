@@ -1,0 +1,256 @@
+/* Wallust dynamic QSS for Qt6 / PCManFM-Qt / xdg-desktop-portal-lxqt */
+
+QMainWindow, QDialog {
+    background-color: {{background | darken(0.08)}};
+    color: {{foreground}};
+}
+
+QMenuBar {
+    background-color: {{background | darken(0.10)}};
+    color: {{foreground}};
+    border: none;
+    padding: 2px 6px;
+}
+
+QMenuBar::item {
+    background: transparent;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+QMenuBar::item:selected {
+    background-color: rgba({{color12 | rgb}}, 0.16);
+    color: {{foreground}};
+}
+
+QToolBar {
+    background-color: {{background | darken(0.08)}};
+    border: none;
+    border-bottom: 1px solid rgba({{color8 | rgb}}, 0.45);
+    spacing: 3px;
+    padding: 5px 10px;
+}
+
+QToolButton {
+    background: transparent;
+    color: {{foreground}};
+    border: none;
+    border-radius: 6px;
+    padding: 4px 7px;
+}
+
+QToolButton:hover {
+    background-color: rgba({{color12 | rgb}}, 0.12);
+    border: none;
+}
+
+QToolButton:pressed, QToolButton:checked {
+    background-color: rgba({{color12 | rgb}}, 0.22);
+    border: none;
+    color: {{color15}};
+}
+
+QPushButton {
+    background-color: {{color8 | darken(0.20)}};
+    color: {{foreground}};
+    border: none;
+    border-radius: 6px;
+    padding: 5px 12px;
+}
+
+QPushButton:hover {
+    background-color: rgba({{color12 | rgb}}, 0.16);
+    border: none;
+}
+
+QPushButton:default {
+    background-color: rgba({{color12 | rgb}}, 0.24);
+    color: {{color15}};
+    border: none;
+}
+
+QLineEdit, QComboBox {
+    background-color: {{background | lighten(0.04)}};
+    color: {{foreground}};
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: rgba({{color12 | rgb}}, 0.32);
+    selection-color: {{color15}};
+}
+
+QLineEdit:focus, QComboBox:focus {
+    background-color: {{background | lighten(0.07)}};
+    border: none;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 18px;
+}
+
+/* Sidebar & Trees: remove outline and erase left branch sliver completely */
+QTreeView {
+    show-decoration-selected: 0;
+    selection-background-color: transparent;
+    background-color: {{background | darken(0.06)}};
+    alternate-background-color: {{background | darken(0.03)}};
+    color: {{foreground}};
+    border: none;
+    outline: none;
+    padding: 4px 2px;
+}
+
+QTreeView::branch,
+QTreeView::branch:hover,
+QTreeView::branch:selected,
+QTreeView::branch:selected:active,
+QTreeView::branch:selected:!active {
+    background-color: {{background | darken(0.06)}};
+    border: none;
+}
+
+QTreeView::item {
+    border: none;
+    outline: none;
+    border-radius: 7px;
+    padding: 5px 8px;
+    margin: 1px 6px 1px 2px;
+}
+
+QTreeView::item:hover {
+    background-color: rgba({{color12 | rgb}}, 0.12);
+    border: none;
+}
+
+QTreeView::item:selected,
+QTreeView::item:selected:active,
+QTreeView::item:selected:!active {
+    background-color: rgba({{color12 | rgb}}, 0.22);
+    border: none;
+    outline: none;
+    color: {{color15}};
+}
+
+/* Main Folder View */
+QListView, QTableView {
+    background-color: {{background}};
+    alternate-background-color: {{background | lighten(0.03)}};
+    color: {{foreground}};
+    border: none;
+    outline: none;
+    padding: 8px 10px;
+}
+
+QListView::item {
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+QListView::item:hover {
+    background-color: rgba({{color12 | rgb}}, 0.12);
+    border: none;
+}
+
+QListView::item:selected,
+QListView::item:selected:active,
+QListView::item:selected:!active {
+    background-color: rgba({{color12 | rgb}}, 0.22);
+    border: none;
+    outline: none;
+    color: {{color15}};
+}
+
+QHeaderView::section {
+    background-color: {{background | darken(0.06)}};
+    color: {{color7}};
+    border: none;
+    border-bottom: 1px solid rgba({{color8 | rgb}}, 0.50);
+    padding: 5px 8px;
+}
+
+QTabBar::tab {
+    background-color: {{background | darken(0.10)}};
+    color: {{color7}};
+    border: none;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    padding: 5px 12px;
+    margin-right: 2px;
+}
+
+QTabBar::tab:selected {
+    background-color: {{background}};
+    color: {{color15}};
+    border-bottom: 2px solid {{color12}};
+}
+
+QStatusBar {
+    background-color: {{background | darken(0.08)}};
+    color: {{color7}};
+    border-top: 1px solid rgba({{color8 | rgb}}, 0.45);
+    padding: 2px 10px;
+}
+
+QSplitter::handle {
+    background-color: rgba({{color8 | rgb}}, 0.45);
+    width: 1px;
+    height: 1px;
+}
+
+QMenu {
+    background-color: {{background | darken(0.04)}};
+    color: {{foreground}};
+    border: 1px solid rgba({{color8 | rgb}}, 0.70);
+    border-radius: 8px;
+    padding: 4px;
+}
+
+QMenu::item {
+    padding: 5px 18px 5px 10px;
+    border-radius: 5px;
+}
+
+QMenu::item:selected {
+    background-color: rgba({{color12 | rgb}}, 0.22);
+    color: {{color15}};
+}
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 6px;
+    margin: 4px 2px;
+}
+
+QScrollBar::handle:vertical {
+    background: rgba({{color8 | rgb}}, 0.70);
+    border-radius: 3px;
+    min-height: 24px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: {{color12}};
+}
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 6px;
+    margin: 2px 4px;
+}
+
+QScrollBar::handle:horizontal {
+    background: rgba({{color8 | rgb}}, 0.70);
+    border-radius: 3px;
+    min-width: 24px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: {{color12}};
+}
+
+QScrollBar::add-line, QScrollBar::sub-line {
+    width: 0px;
+    height: 0px;
+}

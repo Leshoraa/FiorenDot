@@ -7,7 +7,7 @@ hl.env("EDITOR", "vim")
 
 M.editor = os.getenv("EDITOR") or "vim"
 M.term = "kitty"
-M.files = "thunar"
+M.files = "pcmanfm-qt"
 M.search_engine = "https://www.google.com/search?q={}"
 
 return M

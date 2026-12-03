@@ -117,7 +117,7 @@ https://github.com/user-attachments/assets/d04b9009-9919-40bc-a0a7-0fad74e87f09
 | Shortcut | Action |
 | :--- | :--- |
 | `Super + D` | Open Rofi application launcher |
-| `Super + T` | Open default file manager (Thunar) |
+| `Super + T` | Open default file manager (PCManFM-Qt) |
 | `Super + B` | Open default web browser |
 | `Super + N` | Toggle SwayNC notification center & quick controls |
 | `Super + Shift + N` | Toggle Do Not Disturb (DND) for notifications / gaming |

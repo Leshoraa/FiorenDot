@@ -82,6 +82,9 @@ apply_palette_and_ui() {
     wallust run -s "$target_wp" >/dev/null 2>&1 || true
   fi
 
+  # Trigger Qt6/Qt5 palette, QSS, and folder icon hot-reload immediately (before Rofi magick work)
+  "$SCRIPTSDIR/wallust_qt_sync.sh" >/dev/null 2>&1 &
+
   # Atomic cached 1:1 square crop for Rofi left panel (no sleep, no truncated file)
   local sq_cache_dir="$HOME/.cache/rofi_square_wallpapers"
   local sq_cache="$sq_cache_dir/${hash_key}.png"

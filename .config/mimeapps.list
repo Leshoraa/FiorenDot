@@ -1,6 +1,6 @@
 [Default Applications]
-inode/directory=thunar.desktop
-application/x-wayland-gnome-saved-search=thunar.desktop
+inode/directory=pcmanfm-qt.desktop
+application/x-wayland-gnome-saved-search=pcmanfm-qt.desktop
 image/png=org.gnome.Loupe.desktop
 x-scheme-handler/http=zen.desktop
 x-scheme-handler/https=zen.desktop

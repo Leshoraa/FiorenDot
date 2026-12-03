@@ -41,7 +41,7 @@ fi
 case "${WIN_CLASS,,}" in
     zen*|firefox*) APP_NAME="Zen" ;;
     kitty) APP_NAME="Kitty" ;;
-    thunar) APP_NAME="Thunar" ;;
+    pcmanfm-qt) APP_NAME="PCManFM-Qt" ;;
     code*) APP_NAME="VS Code" ;;
     *) APP_NAME="${WIN_CLASS^}" ;;
 esac

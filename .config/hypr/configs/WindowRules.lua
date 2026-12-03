@@ -73,7 +73,7 @@ hl.window_rule({ match = { title = "^([Ll]utris)$" }, tag = "+gamestore" })
 hl.window_rule({ match = { class = "^(com\\.heroicgameslauncher\\.hgl)$" }, tag = "+gamestore" })
 
 -- File-manager tags
-hl.window_rule({ match = { class = "^([Tt]hunar|org\\.gnome\\.Nautilus|[Pp]cmanfm-qt)$" }, tag = "+file-manager" })
+hl.window_rule({ match = { class = "^(org\\.gnome\\.Nautilus|[Pp]cmanfm-qt)$" }, tag = "+file-manager" })
 hl.window_rule({ match = { class = "^(app\\.drey\\.Warp)$" }, tag = "+file-manager" })
 
 -- Wallpaper, multimedia, settings, viewer tags
@@ -90,6 +90,7 @@ local settings_classes = {
     "^(pavucontrol|org\\.pulseaudio\\.pavucontrol|com\\.saivert\\.pwvucontrol)$",
     "^(qt5ct|qt6ct|[Yy]ad)$",
     "(xdg-desktop-portal-gtk)",
+    "(xdg-desktop-portal-lxqt)",
     "^(org\\.kde\\.polkit-kde-authentication-agent-1)$",
     "^([Rr]ofi)$",
 }
@@ -108,7 +109,7 @@ hl.window_rule({ match = { tag = "multimedia_video" }, no_blur = true, opacity =
 
 -- Position
 hl.window_rule({ match = { tag = "KooL_Cheat" }, center = true })
-hl.window_rule({ match = { class = "([Tt]hunar)", title = "negative:(.*[Tt]hunar.*)" }, center = true })
+hl.window_rule({ match = { class = "^([Pp]cmanfm-qt)$", title = "negative:(.*[Pp]cmanfm-qt.*)" }, center = true })
 hl.window_rule({ match = { title = "^(ROG Control)$" }, center = true })
 hl.window_rule({ match = { tag = "KooL-Settings" }, center = true })
 hl.window_rule({ match = { title = "^(Keybindings)$" }, center = true })
@@ -138,7 +139,8 @@ hl.window_rule({ match = { title = "^(Authentication Required)$" }, float = true
 hl.window_rule({ match = { class = "(codium|codium-url-handler|VSCodium)", title = "negative:(.*codium.*|.*VSCodium.*)" }, float = true })
 hl.window_rule({ match = { class = "^(com\\.heroicgameslauncher\\.hgl)$", title = "negative:(Heroic Games Launcher)" }, float = true })
 hl.window_rule({ match = { class = "^([Ss]team)$", title = "negative:^([Ss]team)$" }, float = true })
-hl.window_rule({ match = { class = "([Tt]hunar)", title = "negative:(.*[Tt]hunar.*)" }, float = true })
+hl.window_rule({ match = { class = "^([Pp]cmanfm-qt)$", title = "negative:(.*[Pp]cmanfm-qt.*)" }, float = true })
+hl.window_rule({ match = { class = "^(xdg-desktop-portal-lxqt)$" }, center = true })
 
 hl.window_rule({ match = { title = "^(Add Folder to Workspace)$" }, float = true, size = "(monitor_w*0.7) (monitor_h*0.6)", center = true })
 hl.window_rule({ match = { title = "^(Save As)$" }, float = true, size = "(monitor_w*0.7) (monitor_h*0.6)", center = true })

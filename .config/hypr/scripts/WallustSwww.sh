@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-CACHE_VERSION="v20"
+CACHE_VERSION="v31"
 SCRIPTSDIR="$HOME/.config/hypr/scripts"
 rofi_link="$HOME/.config/rofi/.current_wallpaper"
 wallpaper_current="$HOME/.config/hypr/wallpaper_effects/.wallpaper_current"

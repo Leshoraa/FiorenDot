@@ -2,12 +2,12 @@
 /* Modified by: Fioren (@Leshoraa) */
  /* wallust template - colors-swaync */
 
-@define-color text #EAECEF;
-@define-color background rgba(17,18,21,0.25);
-@define-color background-alt #111215;
-@define-color cursor #EAECEF;
-@define-color hovered #C4C8D2;
-@define-color button-background #C4C8D2;
-@define-color button-active #A8AEBC;
-@define-color border #CBD0DA;
-@define-color urgent #EAECEF;
+@define-color text #DBDCDE;
+@define-color background rgba(11,11,12,0.25);
+@define-color background-alt #0B0B0C;
+@define-color cursor #DBDCDE;
+@define-color hovered #959798;
+@define-color button-background #959798;
+@define-color button-active #8C8D8F;
+@define-color border #9FA0A2;
+@define-color urgent #DBDCDE;

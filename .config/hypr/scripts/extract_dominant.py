@@ -19,7 +19,7 @@ import subprocess
 import sys
 
 # Bump whenever the palette algorithm changes to invalidate cached themes.
-CACHE_VERSION = "v20"
+CACHE_VERSION = "v31"
 
 CONTENT_KEYS = [
     'color1', 'color2', 'color3', 'color4', 'color5', 'color6',
@@ -225,7 +225,7 @@ def extract_hue_families(L, a, b, C, h, N):
     return families
 
 
-def derive_dark_background(L, C, h, pri, sec):
+def derive_dark_background(L, a, b, C, h, pri, sec):
     """Derive a dark background from the dominant dark shadow hue cluster."""
     import numpy as np
     dmask = L <= 0.31
@@ -246,52 +246,130 @@ def derive_dark_background(L, C, h, pri, sec):
             if sec and med_c < 0.032 and hue_dist(bg_h, sec['h']) <= 65.0:
                 bg_h = sec['h']
             bg_C = min(med_c, 0.020)
-        else:
+        elif pri is not None:
             bg_h = pri['h']
             bg_C = 0.008
-        bg_L = clamp(float(np.median(L[dsub])) * 0.80, 0.148, 0.190)
+        else:
+            am, bm = float(a[dsub].mean()), float(b[dsub].mean())
+            bg_C = min(math.hypot(am, bm), 0.012)
+            bg_h = (math.degrees(math.atan2(bm, am)) + 360.0) % 360.0
+        bg_L = clamp(float(np.median(L[dsub])) * 0.80, 0.148, 0.178)
     else:
-        cool = sec if (sec and sec['L'] < pri['L']) else pri
-        bg_h = cool['h']
-        bg_C = min(cool['C'] * 0.20, 0.020)
-        bg_L = 0.165
+        if pri is not None:
+            cool = sec if (sec and sec['L'] < pri['L']) else pri
+            bg_h = cool['h']
+            bg_C = min(cool['C'] * 0.18, 0.018)
+        else:
+            am, bm = float(a.mean()), float(b.mean())
+            bg_h = (math.degrees(math.atan2(bm, am)) + 360.0) % 360.0
+            bg_C = min(math.hypot(am, bm) * 0.4, 0.010)
+        bg_L = 0.160
     return bg_L, bg_C, bg_h, oklch_to_hex(bg_L, bg_C, bg_h)
 
 
-def neutral_palette(img_path):
-    bg = "#111215"
-    fg = "#EAECEF"
+def build_fg_and_surfaces(bg, bg_C, bg_h, fg_h, fg_C, surf_h, surf_C, c8_max_C=0.024, fg_L=0.84):
+    """Build readable soft off-white foreground and dark UI surface colors."""
+    fg = oklch_to_hex(fg_L, fg_C, fg_h)
+    if contrast(fg, bg) < 7.5:
+        fg = ensure_bright_contrast(fg_L, min(fg_C, 0.010), fg_h, bg, target=7.5, max_L=0.89)
+
+    c8_L = 0.32
+    c8_C = 0.0 if c8_max_C <= 0.0 else clamp(bg_C * 1.15 + 0.002, 0.001, c8_max_C)
+    c8 = oklch_to_hex(c8_L, c8_C, bg_h)
+    while contrast(c8, bg) < 1.8 and c8_L < 0.40:
+        c8_L += 0.01
+        c8 = oklch_to_hex(c8_L, c8_C, bg_h)
+
+    c10_L = 0.38
+    c10 = oklch_to_hex(c10_L, surf_C, surf_h)
+    while contrast(c10, bg) < 2.1 and c10_L < 0.43:
+        c10_L += 0.01
+        c10 = oklch_to_hex(c10_L, surf_C, surf_h)
+    while contrast(fg, c10) < 4.5 and c10_L > 0.28:
+        c10_L -= 0.01
+        c10 = oklch_to_hex(c10_L, surf_C, surf_h)
+
+    return fg, c8, c10
+
+
+def derive_monochrome_palette(img_path, L, a, b, C, h):
+    """Derive a monochrome charcoal-slate palette that matches grayscale wallpapers without color cast."""
+    import numpy as np
+    bg_L, _, _, _ = derive_dark_background(L, a, b, C, h, None, None)
+
+    vmask = (L >= 0.34) & (L <= 0.90)
+    if vmask.mean() < 0.04:
+        vmask = L >= float(np.percentile(L, 70))
+    mid_L = float(np.median(L[vmask]))
+
+    # Near-achromatic deep charcoal-ash: dark bg/surfaces with crisp readable off-white text.
+    bg_L = clamp(bg_L * 0.90, 0.145, 0.155)
+    bg_C = 0.002
+    bg_h = 250.0
+    bg = oklch_to_hex(bg_L, bg_C, bg_h)
+
+    fg, c8, c10 = build_fg_and_surfaces(
+        bg, bg_C, bg_h,
+        fg_h=250.0, fg_C=0.002,
+        surf_h=250.0, surf_C=0.003,
+        c8_max_C=0.002,
+        fg_L=0.895,
+    )
+
+    anchor_L = clamp(mid_L + 0.05, 0.655, 0.675)
+
+    def tone(dL, dh=0.0, c_val=0.003, min_c=4.8):
+        return ensure_bright_contrast(
+            clamp(anchor_L + dL, 0.61, 0.74),
+            c_val,
+            (250.0 + dh) % 360.0,
+            bg,
+            target=min_c,
+            max_L=0.77,
+        )
+
+    cols = {
+        'color0': bg,
+        'color1': tone(-0.02, +10.0, 0.003, 5.0),
+        'color2': tone(-0.04, -12.0, 0.002, 4.8),
+        'color3': tone(+0.03, -4.0, 0.003, 6.0),
+        'color4': tone(-0.01, +2.0, 0.003, 5.6),
+        'color5': tone(+0.01, +8.0, 0.003, 5.8),
+        'color6': tone(+0.02, -8.0, 0.003, 6.2),
+        'color7': fg,
+        'color8': c8,
+        'color9': tone(+0.03, +10.0, 0.003, 6.0),
+        'color10': c10,
+        'color11': tone(+0.04, -4.0, 0.003, 6.6),
+        'color12': tone(+0.00, +0.0, 0.003, 6.0),
+        'color13': tone(-0.03, +6.0, 0.003, 5.4),
+        'color14': tone(+0.05, -4.0, 0.003, 7.0),
+        'color15': fg,
+    }
+    for k in CONTENT_KEYS:
+        if contrast(cols[k], bg) < 4.5:
+            cols[k] = ensure_bright_contrast(0.68, 0.003, 250.0, bg, target=4.5, max_L=0.80)
+
     return {
         'wallpaper': img_path,
         'special': {'background': bg, 'foreground': fg, 'cursor': fg},
-        'colors': {
-            'color0': bg, 'color1': "#B8BCC6", 'color2': "#9EA4B2",
-            'color3': "#D2D5DD", 'color4': "#B0B6C4", 'color5': "#C0C4CF",
-            'color6': "#CFD3DC", 'color7': fg, 'color8': "#383B44",
-            'color9': "#CBD0DA", 'color10': "#464A55", 'color11': "#DFE2E8",
-            'color12': "#C4C8D2", 'color13': "#A8AEBC", 'color14': "#E2E5EC",
-            'color15': fg,
-        },
+        'colors': cols,
     }
 
 
-def make_bright(fam, bg_hex, target_L=0.73, min_contrast=5.0, c_scale=1.0):
-    """Lift an image color family into a bright, contrast-safe content color."""
-    L_use = clamp(max(fam['L'], target_L), target_L, 0.84)
-    # Only gently lift chroma for dark/muted hues so already-colorful hues stay faithful.
-    muted_blend = clamp((0.085 - fam['C']) / 0.045, 0.0, 1.0)
-    raw_lift = (L_use / max(fam['L'], 0.36)) ** 0.65 if fam['L'] < L_use else 1.0
-    lift = 1.0 + (raw_lift - 1.0) * muted_blend
-    c_boost = 1.0 + 0.08 * muted_blend
+def make_balanced(fam, bg_hex, min_L=0.62, max_L=0.72, min_contrast=4.6, c_scale=1.0):
+    """Adjust an image color family into a faithful, readable color without neon or washed-out lift."""
+    L_use = clamp(fam['L'], min_L, max_L)
+    # Softly compress excessive chroma peaks while leaving muted wallpaper hues unboosted.
+    raw_C = fam['C'] * c_scale
+    if raw_C > 0.085:
+        raw_C = 0.085 + (raw_C - 0.085) * 0.50
 
-    # Cap chroma relative to sRGB gamut (extra headroom on sky/cyan-blue hues).
     c_gamut = max_srgb_chroma(L_use, fam['h'])
     blue_w = max(0.0, 1.0 - hue_dist(fam['h'], 225.0) / 45.0)
-    gamut_cap = c_gamut * (0.68 - 0.06 * blue_w)
-    max_c = min(0.11 if fam['C'] < 0.045 else 0.17, gamut_cap)
-
-    C_use = clamp(fam['C'] * c_scale * c_boost * lift, min(fam['C'], 0.04), max_c)
-    return ensure_bright_contrast(L_use, C_use, fam['h'], bg_hex, target=min_contrast)
+    gamut_cap = c_gamut * (0.64 - 0.05 * blue_w)
+    C_use = clamp(raw_C, min(fam['C'], 0.015), min(0.125, gamut_cap))
+    return ensure_bright_contrast(L_use, C_use, fam['h'], bg_hex, target=min_contrast, max_L=0.80)
 
 
 def generate_palette(img_path):
@@ -306,60 +384,51 @@ def generate_palette(img_path):
 
     families = extract_hue_families(L, a, b, C, h, len(L))
     if not families:
-        return neutral_palette(img_path)
+        return derive_monochrome_palette(img_path, L, a, b, C, h)
 
     pri = families[0]
     sec = families[1] if len(families) > 1 else None
     ter = families[2] if len(families) > 2 else None
 
-    _, bg_C, bg_h, bg = derive_dark_background(L, C, h, pri, sec)
-    fg = oklch_to_hex(0.935, min(0.014, pri['C'] * 0.12), pri['h'])
-    if contrast(fg, bg) < 7.0:
-        fg = ensure_bright_contrast(0.935, 0.01, pri['h'], bg, target=7.0, max_L=0.97)
-
-    # Dark surfaces: subtly separated from bg while keeping white fg text readable
-    c8_L = 0.33
-    c8_C = clamp(bg_C * 1.15 + 0.005, 0.006, 0.026)
-    c8 = oklch_to_hex(c8_L, c8_C, bg_h)
-    while contrast(c8, bg) < 1.8 and c8_L < 0.42:
-        c8_L += 0.01
-        c8 = oklch_to_hex(c8_L, c8_C, bg_h)
-
+    _, bg_C, bg_h, bg = derive_dark_background(L, a, b, C, h, pri, sec)
     surf_h = bg_h if (sec and hue_dist(bg_h, sec['h']) <= 45.0) else pri['h']
-    surf_C = clamp((bg_C * 1.7 if surf_h == bg_h else pri['C'] * 0.28), 0.014, 0.045)
-    c10_L = 0.40
-    c10 = oklch_to_hex(c10_L, surf_C, surf_h)
-    while contrast(c10, bg) < 2.2 and c10_L < 0.45:
-        c10_L += 0.01
-        c10 = oklch_to_hex(c10_L, surf_C, surf_h)
-    while contrast(fg, c10) < 4.5 and c10_L > 0.30:
-        c10_L -= 0.01
-        c10 = oklch_to_hex(c10_L, surf_C, surf_h)
+    surf_C = clamp((bg_C * 1.5 if surf_h == bg_h else pri['C'] * 0.24), 0.012, 0.038)
+    fg, c8, c10 = build_fg_and_surfaces(
+        bg, bg_C, bg_h,
+        fg_h=pri['h'], fg_C=min(0.012, pri['C'] * 0.14),
+        surf_h=surf_h, surf_C=surf_C,
+        c8_max_C=0.024,
+    )
 
     # UI accents (color12 = primary, color13 = secondary, color14 = luminous highlight)
-    c12 = make_bright(pri, bg, target_L=0.72, min_contrast=5.2)
-    bichromatic = sec is not None and sec['share'] >= 0.015 and hue_dist(pri['h'], sec['h']) >= 60.0
-    if sec and (bichromatic or (sec['L'] >= pri['L'] + 0.12 and sec['share'] >= 0.025)):
-        c14 = make_bright(sec, bg, target_L=0.80, min_contrast=6.8)
+    c12 = make_balanced(pri, bg, min_L=0.62, max_L=0.71, min_contrast=4.6)
+    has_strong_sec = (
+        sec is not None
+        and sec['share'] >= max(0.045, pri['share'] * 0.25)
+        and (hue_dist(pri['h'], sec['h']) >= 50.0 or sec['L'] >= pri['L'] + 0.12)
+    )
+    has_usable_sec = sec is not None and sec['share'] >= max(0.025, pri['share'] * 0.15)
+    if has_strong_sec:
+        c14 = make_balanced(sec, bg, min_L=0.67, max_L=0.75, min_contrast=5.2)
         if ter and ter['share'] >= 0.04:
-            c13 = make_bright(ter, bg, target_L=0.75, min_contrast=5.2)
+            c13 = make_balanced(ter, bg, min_L=0.63, max_L=0.72, min_contrast=4.6)
         else:
-            pri_hi = {'h': (pri['h'] + 10.0) % 360.0, 'C': pri['C'] * 0.92, 'L': pri['L']}
-            c13 = make_bright(pri_hi, bg, target_L=0.79, min_contrast=5.8)
+            pri_hi = {'h': (pri['h'] + 10.0) % 360.0, 'C': pri['C'] * 0.90, 'L': pri['L']}
+            c13 = make_balanced(pri_hi, bg, min_L=0.65, max_L=0.73, min_contrast=4.8)
     else:
-        c14 = make_bright(pri, bg, target_L=0.81, min_contrast=7.0, c_scale=1.05)
-        if sec:
-            c13 = make_bright(sec, bg, target_L=0.75, min_contrast=5.2)
+        c14 = make_balanced(pri, bg, min_L=0.68, max_L=0.75, min_contrast=5.3, c_scale=1.02)
+        if has_usable_sec:
+            c13 = make_balanced(sec, bg, min_L=0.63, max_L=0.72, min_contrast=4.6)
         else:
-            pri_alt = {'h': (pri['h'] + 14.0) % 360.0, 'C': pri['C'] * 0.85, 'L': pri['L']}
-            c13 = make_bright(pri_alt, bg, target_L=0.77, min_contrast=5.5)
+            pri_alt = {'h': (pri['h'] + 12.0) % 360.0, 'C': pri['C'] * 0.85, 'L': pri['L']}
+            c13 = make_balanced(pri_alt, bg, min_L=0.63, max_L=0.72, min_contrast=4.6)
 
     # Fastfetch keyColor ("cyan" = color6): derive from real secondary/primary tint, never forced blue/cyan
-    if sec:
-        c6 = make_bright(sec, bg, target_L=0.76, min_contrast=5.5)
+    if has_usable_sec:
+        c6 = make_balanced(sec, bg, min_L=0.64, max_L=0.73, min_contrast=4.8)
     else:
-        pri_key = {'h': (pri['h'] - 12.0) % 360.0, 'C': pri['C'] * 0.80, 'L': pri['L']}
-        c6 = make_bright(pri_key, bg, target_L=0.79, min_contrast=6.0)
+        pri_key = {'h': (pri['h'] - 10.0) % 360.0, 'C': pri['C'] * 0.82, 'L': pri['L']}
+        c6 = make_balanced(pri_key, bg, min_L=0.65, max_L=0.73, min_contrast=4.8)
 
     # Populate color1..color5 strictly from real image families + tight harmonious variations
     pool = list(families[:6])
@@ -367,12 +436,12 @@ def generate_palette(img_path):
     while len(pool) < 6:
         base = families[idx_gen % len(families)]
         step = 1 + (idx_gen // len(families))
-        angle = min(20.0, 9.0 * step)
+        angle = min(18.0, 8.0 * step)
         shift = angle if (idx_gen % 2 == 0) else -angle
         pool.append({
             'h': (base['h'] + shift) % 360.0,
             'C': base['C'] * (0.85 if step == 1 else 0.72),
-            'L': clamp(base['L'] + (0.06 if step == 1 else -0.04), 0.55, 0.85),
+            'L': clamp(base['L'] + (0.04 if step == 1 else -0.03), 0.55, 0.75),
             'share': base['share'],
             'synth': True,
         })
@@ -413,13 +482,13 @@ def generate_palette(img_path):
         'color15': fg,
     }
     for sl in slots:
-        cols[f'color{sl}'] = make_bright(mapped[sl], bg, target_L=0.72, min_contrast=4.8)
-    cols['color9'] = make_bright(mapped[1], bg, target_L=0.78, min_contrast=5.8)
-    cols['color11'] = make_bright(mapped[3], bg, target_L=0.80, min_contrast=6.0)
+        cols[f'color{sl}'] = make_balanced(mapped[sl], bg, min_L=0.61, max_L=0.71, min_contrast=4.5)
+    cols['color9'] = make_balanced(mapped[1], bg, min_L=0.65, max_L=0.74, min_contrast=4.8)
+    cols['color11'] = make_balanced(mapped[3], bg, min_L=0.66, max_L=0.75, min_contrast=5.0)
 
     for k in CONTENT_KEYS:
         if contrast(cols[k], bg) < 4.5:
-            cols[k] = ensure_bright_contrast(0.75, 0.10, pri['h'], bg, target=4.5)
+            cols[k] = ensure_bright_contrast(0.68, min(pri['C'], 0.08), pri['h'], bg, target=4.5, max_L=0.80)
 
     return {
         'wallpaper': img_path,

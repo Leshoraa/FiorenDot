@@ -10,8 +10,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
 
     -- Environment & keybind init
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP QT_QPA_PLATFORMTHEME QT_PLUGIN_PATH QT_WAYLAND_DISABLE_WINDOWDECORATION")
+    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP QT_QPA_PLATFORMTHEME QT_PLUGIN_PATH QT_WAYLAND_DISABLE_WINDOWDECORATION")
     hl.exec_cmd(scriptsDir .. "/KeybindsLayoutInit.sh")
 
     -- Polkit

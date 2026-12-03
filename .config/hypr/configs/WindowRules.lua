@@ -140,7 +140,7 @@ hl.window_rule({ match = { class = "(codium|codium-url-handler|VSCodium)", title
 hl.window_rule({ match = { class = "^(com\\.heroicgameslauncher\\.hgl)$", title = "negative:(Heroic Games Launcher)" }, float = true })
 hl.window_rule({ match = { class = "^([Ss]team)$", title = "negative:^([Ss]team)$" }, float = true })
 hl.window_rule({ match = { class = "^([Pp]cmanfm-qt)$", title = "negative:(.*[Pp]cmanfm-qt.*)" }, float = true })
-hl.window_rule({ match = { class = "^(xdg-desktop-portal-lxqt)$" }, center = true })
+hl.window_rule({ match = { class = "^(xdg-desktop-portal-lxqt)$" }, center = true, opacity = "0.9 0.8" })
 
 hl.window_rule({ match = { title = "^(Add Folder to Workspace)$" }, float = true, size = "(monitor_w*0.7) (monitor_h*0.6)", center = true })
 hl.window_rule({ match = { title = "^(Save As)$" }, float = true, size = "(monitor_w*0.7) (monitor_h*0.6)", center = true })

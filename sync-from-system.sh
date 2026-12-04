@@ -117,6 +117,7 @@ safe_copy_file "/etc/modprobe.d/amdgpu.conf" "$DOTFILES_DIR/system/gpu/amdgpu.co
 
 safe_copy_file "/etc/udev/rules.d/80-uinput.rules" "$DOTFILES_DIR/system/input/80-uinput.rules"
 safe_copy_file "/etc/systemd/system/asus_touchpad_numpad.service" "$DOTFILES_DIR/system/input/asus_touchpad_numpad.service"
+safe_copy_file "/usr/share/asus_touchpad_numpad-driver/asus_touchpad.py" "$DOTFILES_DIR/system/input/asus_touchpad.py"
 safe_copy_file "/etc/udev/rules.d/45-stdfu-permissions.rules" "$DOTFILES_DIR/system/hardware/45-stdfu-permissions.rules"
 safe_copy_file "/etc/udev/rules.d/80-focaltech-a658.rules" "$DOTFILES_DIR/system/hardware/80-focaltech-a658.rules"
 safe_copy_file "/etc/udev/rules.d/99-flightcontroller.rules" "$DOTFILES_DIR/system/hardware/99-flightcontroller.rules"

@@ -28,7 +28,7 @@ window {
     location:                   center;
     anchor:                     center;
     width:                      460px;
-    background-color:           rgba(15, 15, 23, 0.90);
+    background-color:           @panel-bg;
 }
 
 mainbox {
@@ -47,7 +47,7 @@ inputbar {
     border:                     1.5px;
     border-radius:              10px;
     border-color:               @selected;
-    background-color:           rgba(15, 15, 23, 0.6);
+    background-color:           @panel-bg-subtle;
     children:                   [ "entry" ];
 }
 

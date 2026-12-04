@@ -30,7 +30,7 @@ configuration {
 
     text-selected:              @foreground;
     text-color:                 @foreground;
-    text-muted:                 rgba(232, 233, 238, 0.55);
+    text-muted:                 @fg-muted;
     border-color:               @selected;
 }
 
@@ -60,7 +60,7 @@ mainbox {
     spacing:                    14px;
     padding:                    22px 24px;
     border-radius:              14px;
-    background-color:           rgba(18, 20, 26, 0.75);
+    background-color:           @panel-bg;
     children:                   [ "inputbar", "listview" ];
 }
 
@@ -70,7 +70,7 @@ inputbar {
     spacing:                    10px;
     padding:                    4px 6px 12px 6px;
     border:                     0px 0px 1px 0px;
-    border-color:               rgba(255, 255, 255, 0.08);
+    border-color:               @fg-divider;
     border-radius:              0px;
     background-color:           transparent;
     children:                   [ "textbox-prompt", "entry" ];
@@ -91,7 +91,7 @@ entry {
     text-color:                 @foreground;
     cursor:                     text;
     placeholder:                "Search apps...";
-    placeholder-color:          rgba(232, 233, 238, 0.40);
+    placeholder-color:          @fg-placeholder;
     vertical-align:             0.5;
 }
 

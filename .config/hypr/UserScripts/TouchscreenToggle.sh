@@ -28,9 +28,9 @@ disable_touchscreen() {
 }
 
 enable_touchscreen() {
-    # 1. Re-bind i2c_hid_acpi kernel module if unbound and passwordless sudo allows
-    if [ ! -d "/sys/bus/i2c/drivers/i2c_hid_acpi/i2c-WDHT1F01:00" ]; then
-        sudo -n modprobe -r i2c_hid_acpi 2>/dev/null && sudo -n modprobe i2c_hid_acpi 2>/dev/null
+    # 1. Re-bind i2c-WDHT1F01:00 to i2c_hid_acpi if unbound (uses passwordless sudoers tee rule)
+    if [ ! -e "/sys/bus/i2c/drivers/i2c_hid_acpi/i2c-WDHT1F01:00" ] && [ -e "/sys/bus/i2c/devices/i2c-WDHT1F01:00" ]; then
+        printf '%s\n' 'i2c-WDHT1F01:00' | sudo -n /usr/bin/tee /sys/bus/i2c/drivers/i2c_hid_acpi/bind >/dev/null 2>&1 || true
         sleep 0.5
     fi
 
@@ -38,7 +38,7 @@ enable_touchscreen() {
     hyprctl eval "hl.device({ name = 'wdht1f01:00-2575:0911', enabled = true }); hl.device({ name = 'wdht1f01:00-2575:0911-stylus', enabled = true }); hl.config({ input = { touchdevice = { enabled = true } } })" >/dev/null 2>&1
 
     # 3. Restart gestures daemon
-    systemctl --user start touchscreen-gestures.service 2>/dev/null || true
+    systemctl --user restart touchscreen-gestures.service 2>/dev/null || true
 
     echo "enabled" > "$STATUS_FILE"
     notify-send -u low -i "$NOTIF_ICON" "Touchscreen" "Enabled"

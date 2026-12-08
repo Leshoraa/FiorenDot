@@ -93,7 +93,7 @@ printf '%s\n' "$RANDOM_PIC" > "${AWWW_PENDING}.$$" && mv -f "${AWWW_PENDING}.$$"
     target=""
     IFS= read -r target < "$AWWW_PENDING" 2>/dev/null || true
     if [[ -n "$target" && -f "$target" && "$target" != "$applied" ]]; then
-      awww img -o "$focused_monitor" "$target" $AWWW_PARAMS >/dev/null 2>&1 || true
+      awww img "$target" $AWWW_PARAMS >/dev/null 2>&1 || true
       applied="$target"
       continue
     fi

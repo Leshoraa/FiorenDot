@@ -30,8 +30,8 @@ for ignored_file in "${ignore_files[@]}"; do
     mon_profiles_list=$(echo "$mon_profiles_list" | grep -v -E "^$ignored_file$")
 done
 
-# Prepend instant DisplayManager modes (Extend / Mirror / Laptop Only / External Only)
-quick_modes=$'Extend (Auto Safe)\nMirror (Projector)\nLaptop Only\nExternal Only'
+# Prepend instant DisplayManager modes (Extend / Mirror / Laptop Only)
+quick_modes=$'Extend (Auto Safe)\nMirror (Projector)\nLaptop Only'
 menu_entries="$quick_modes"
 if [[ -n "$mon_profiles_list" ]]; then
     menu_entries+=$'\n'"$mon_profiles_list"
@@ -44,7 +44,6 @@ case "$chosen_file" in
     "Extend (Auto Safe)") exec "$SCRIPTSDIR/DisplayManager.sh" extend ;;
     "Mirror (Projector)")  exec "$SCRIPTSDIR/DisplayManager.sh" mirror ;;
     "Laptop Only")        exec "$SCRIPTSDIR/DisplayManager.sh" laptop ;;
-    "External Only")      exec "$SCRIPTSDIR/DisplayManager.sh" external ;;
 esac
 
 if [[ -n "$chosen_file" ]]; then

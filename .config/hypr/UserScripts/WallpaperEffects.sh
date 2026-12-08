@@ -46,7 +46,7 @@ declare -A effects=(
 
 # Function to apply no effects
 no-effects() {
-    awww img -o "$focused_monitor" "$wallpaper_current" $SWWW_PARAMS &&
+    awww img "$wallpaper_current" $SWWW_PARAMS &&
     wait $!
     "$SCRIPTSDIR/extract_dominant.py" "$wallpaper_current" &&
     wait $!
@@ -84,7 +84,7 @@ main() {
             done
 
             sleep 1
-            awww img -o "$focused_monitor" "$wallpaper_output" $SWWW_PARAMS &
+            awww img "$wallpaper_output" $SWWW_PARAMS &
 
             sleep 2
   

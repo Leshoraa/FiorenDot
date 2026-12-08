@@ -122,7 +122,7 @@ apply_image_wallpaper() {
     sleep 0.1
   fi
 
-  awww img -o "$focused_monitor" "$image_path" $AWWW_PARAMS &
+  awww img "$image_path" $AWWW_PARAMS &
 
   # 1. Apply UI palette immediately (WallustSwww.sh syncs greetd palette asynchronously)
   "$SCRIPTSDIR/WallustSwww.sh" "$image_path" &

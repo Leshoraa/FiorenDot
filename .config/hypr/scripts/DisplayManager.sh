@@ -31,14 +31,14 @@ show_menu() {
   if pidof rofi >/dev/null 2>&1; then
     pkill -x rofi || true
   fi
-  local opts="󰍺  Extend (Auto Safe)\n󰍹  Mirror (Projector)\n󰌢  Laptop Only\n󰶐  External Only"
+  local opts="󰍺  Extend (Auto Safe)\n󰍹  Mirror (Projector)\n󰌢  Laptop Only\n󰹑  Arrange Monitors (GUI)"
   local choice
   choice=$(printf "%b\n" "$opts" | rofi -i -dmenu -p "Display Mode" -config "$ROFI_THEME" || true)
   case "$choice" in
     *Extend*)   exec "$0" extend ;;
     *Mirror*)   exec "$0" mirror ;;
     *Laptop*)   exec "$0" laptop ;;
-    *External*) exec "$0" external ;;
+    *Arrange*)  exec nwg-displays ;;
     *)          exit 0 ;;
   esac
 }
@@ -70,13 +70,13 @@ if [[ "$EFFECTIVE_ACTION" != "ensure-laptop" ]]; then
   close_overview_if_active
 fi
 
-RESULT=$(python3 - "$EFFECTIVE_ACTION" "$LAPTOP" "$IS_AUTO" "$PREF_FILE" << 'PYEOF'
+RESULT=$(python3 - "$EFFECTIVE_ACTION" "$LAPTOP" "$IS_AUTO" "$PREF_FILE" "$HOME/.config/hypr/monitors.conf" << 'PYEOF'
 import json
 import re
 import subprocess
 import sys
 
-action, laptop, is_auto_str, pref_file = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+action, laptop, is_auto_str, pref_file, monitors_conf = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
 is_auto = (is_auto_str == "1")
 
 raw = subprocess.check_output(["hyprctl", "monitors", "all", "-j"], text=True)
@@ -98,22 +98,37 @@ def pick_safe_mode(avail_modes, is_mirror=False):
     if not parsed:
         return "preferred", 1
 
-    # Prefer standard stable 50-62Hz modes to avoid 30Hz lag or 120Hz+ HDMI cable flicker
-    stable = [p for p in parsed if 50.0 <= p[2] <= 62.0]
-    pool = stable if stable else parsed
-
-    if is_mirror:
-        # Cap mirror mode at <=2560x1600 so 4K TVs don't waste HDMI bandwidth while mirroring 1920x1200
-        mirror_pool = [p for p in pool if p[0] <= 2560 and p[1] <= 1600]
-        if mirror_pool:
-            pool = mirror_pool
-
-    best = max(pool, key=lambda p: (p[0] * p[1], -abs(p[2] - 60.0)))
+    # Avoid <50Hz laggy modes when 50Hz+ is available, then pick highest resolution & refresh rate
+    smooth = [p for p in parsed if p[2] >= 50.0]
+    pool = smooth if smooth else parsed
+    best = max(pool, key=lambda p: (p[0] * p[1], p[2]))
     w, h, hz = best
     scale = 1
     if not is_mirror and w >= 3200:
         scale = 1.5
     return f"{w}x{h}@{hz:.2f}", scale
+
+def load_saved_positions(conf_path, laptop_name):
+    positions = {}
+    try:
+        with open(conf_path) as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or not line.startswith("monitor="):
+                    continue
+                parts = [p.strip() for p in line[len("monitor="):].split(",")]
+                if len(parts) >= 3 and parts[0] and parts[2] != "disable":
+                    m = re.match(r"^(-?\d+)x(-?\d+)$", parts[2])
+                    if m:
+                        positions[parts[0]] = (int(m.group(1)), int(m.group(2)))
+    except FileNotFoundError:
+        pass
+    lx, ly = positions.get(laptop_name, (0, 0))
+    return {
+        name: f"{x - lx}x{y - ly}"
+        for name, (x, y) in positions.items()
+        if name != laptop_name
+    }
 
 def laptop_rule():
     return (
@@ -144,7 +159,7 @@ elif action == "external":
         pos = "0x0" if idx == 0 else "auto-right"
         cmds.append(
             f'hl.monitor({{ output = "{ext["name"]}", mode = "{mode}", '
-            f'position = "{pos}", scale = {scale}, bitdepth = 8, vrr = 0 }})'
+            f'position = "{pos}", scale = {scale}, bitdepth = 8, vrr = 0, mirror = "" }})'
         )
     cmds.append(f'hl.monitor({{ output = "{laptop}", disabled = true }})')
     cmds.append(f'hl.dispatch(hl.dsp.focus({{ monitor = "{externals[0]["name"]}" }}))')
@@ -182,12 +197,14 @@ elif action == "extend":
         with open(pref_file, "w") as f:
             f.write("extend\n")
         cmds.append(laptop_rule())
+        saved_pos = load_saved_positions(monitors_conf, laptop)
         ext_desc = []
         for ext in externals:
             mode, scale = pick_safe_mode(ext.get("availableModes"), is_mirror=False)
+            pos = saved_pos.get(ext["name"], "auto-right")
             cmds.append(
                 f'hl.monitor({{ output = "{ext["name"]}", mode = "{mode}", '
-                f'position = "auto-right", scale = {scale}, bitdepth = 8, vrr = 0 }})'
+                f'position = "{pos}", scale = {scale}, bitdepth = 8, vrr = 0, mirror = "" }})'
             )
             ext_desc.append(f"{ext['name']} ({mode})")
         cmds.append(f'hl.dispatch(hl.dsp.focus({{ monitor = "{laptop}" }}))')
@@ -205,4 +222,18 @@ if [[ -n "$RESULT" ]]; then
   status="${RESULT%%|*}"
   text="${RESULT#*|}"
   notify_disp "$text"
+  if [[ "$status" == "OK" && "$text" == Extend:* ]]; then
+    (
+      if command -v awww >/dev/null 2>&1 && pgrep -x "awww-daemon" >/dev/null 2>&1; then
+        sleep 0.6
+        wp=$(awww query 2>/dev/null | awk -v m="$LAPTOP" '$0 ~ m && /currently displaying: image:/ {sub(/^.*image: /, ""); print; exit}')
+        if [[ -z "${wp:-}" || ! -f "$wp" ]] && [[ -e "$HOME/.config/rofi/.current_wallpaper" ]]; then
+          wp=$(readlink -f "$HOME/.config/rofi/.current_wallpaper" 2>/dev/null || true)
+        fi
+        if [[ -n "${wp:-}" && -f "$wp" ]]; then
+          awww img "$wp" --transition-type none --filter Bilinear >/dev/null 2>&1 || true
+        fi
+      fi
+    ) &
+  fi
 fi

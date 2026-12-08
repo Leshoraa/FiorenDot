@@ -22,12 +22,23 @@ case "$1" in
     post)
         if [ -f "$STATE_FILE" ] || { [ -e "$DEV_DIR" ] && [ ! -e "$DRV_DIR/$DEV" ]; }; then
             rm -f "$STATE_FILE" 2>/dev/null || true
-            (
+            # Run in a detached transient unit so systemd-suspend.service cgroup cleanup
+            # does not kill the delayed rebind when this sleep hook exits.
+            if command -v systemd-run >/dev/null 2>&1; then
+                systemd-run --no-block --collect --unit=touchscreen-i2c-rebind \
+                    /usr/bin/bash -c "sleep 0.5; [ -e '$DEV_DIR' ] && [ ! -e '$DRV_DIR/$DEV' ] && printf '%s\n' '$DEV' > '$DRV_DIR/bind'" \
+                    >/dev/null 2>&1 || {
+                        sleep 0.5
+                        if [ -e "$DEV_DIR" ] && [ ! -e "$DRV_DIR/$DEV" ]; then
+                            printf '%s\n' "$DEV" > "$DRV_DIR/bind" 2>/dev/null || true
+                        fi
+                    }
+            else
                 sleep 0.5
                 if [ -e "$DEV_DIR" ] && [ ! -e "$DRV_DIR/$DEV" ]; then
-                    echo "$DEV" > "$DRV_DIR/bind" 2>/dev/null || true
+                    printf '%s\n' "$DEV" > "$DRV_DIR/bind" 2>/dev/null || true
                 fi
-            ) >/dev/null 2>&1 &
+            fi
         fi
         ;;
 esac

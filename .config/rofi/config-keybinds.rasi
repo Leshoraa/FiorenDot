@@ -1,5 +1,7 @@
-/* ---- 💫 https://github.com/JaKooLit 💫 ---- */
-/* Keybinds Config - Borderless Editorial (Matching Fio.rasi) */
+/* =======================================================
+ *   FIO x HYURA — Keybinds Cheat Sheet (Borderless Editorial)
+ *   Author: Fioren (@Leshoraa)
+ * ======================================================= */
 
 @import "~/.config/rofi/config.rasi"
 
@@ -9,14 +11,36 @@ window {
     background-image:           url("~/.config/rofi/.shadow_820x440.png", both);
 }
 
+mainbox {
+    orientation:                vertical;
+    spacing:                    12px;
+    padding:                    20px 24px;
+    children:                   [ "inputbar", "listview" ];
+}
+
+inputbar {
+    padding:                    2px 6px 10px 6px;
+}
+
 entry {
     expand:                     true;
-    placeholder:                "Search keybinds...";
+    placeholder:                "Search keybinds or category...";
 }
 
 listview {
     columns:                    1;
-    lines:                      10;
-    spacing:                    4px;
+    lines:                      12;
+    spacing:                    2px;
+    dynamic:                    false;
+    fixed-height:               true;
     cycle:                      true;
+}
+
+element {
+    padding:                    6px 12px;
+}
+
+element-text {
+    font:                       "JetBrainsMono Nerd Font 10";
+    markup:                     true;
 }

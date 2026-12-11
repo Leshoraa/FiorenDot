@@ -36,6 +36,17 @@ src, dst, name = sys.argv[1], sys.argv[2], sys.argv[3]
 enabled = True
 beziers = []
 anims = []
+def clamp_num(s, lo, hi):
+    try:
+        v = float(s)
+    except ValueError:
+        return s
+    if v < lo:
+        return f"{lo:g}"
+    if v > hi:
+        return f"{hi:g}"
+    return s
+
 with open(src, 'r', encoding='utf-8', errors='replace') as f:
     for raw in f:
         line = raw.split('#', 1)[0].strip()
@@ -47,14 +58,15 @@ with open(src, 'r', encoding='utf-8', errors='replace') as f:
         elif k == 'bezier':
             parts = [p.strip() for p in v.split(',')]
             if len(parts) >= 5:
-                bname, x0, y0, x1, y1 = parts[:5]
+                bname = parts[0]
+                x0, y0, x1, y1 = [clamp_num(p, -1.0, 2.0) for p in parts[1:5]]
                 beziers.append((bname, x0, y0, x1, y1))
         elif k == 'animation':
             parts = [p.strip() for p in v.split(',')]
             if len(parts) >= 4:
                 leaf = parts[0]
                 onoff = parts[1].lower() in ('1', 'yes', 'true', 'on')
-                speed = parts[2]
+                speed = clamp_num(parts[2], 0.0, 100.0)
                 curve = parts[3]
                 style = parts[4] if len(parts) > 4 else None
                 anims.append((leaf, onoff, speed, curve, style))

@@ -73,10 +73,10 @@
 
 "custom/hint": {
 	"format": "󰺁 HINT!",
-	"on-click": "$HOME/.config/hypr/scripts/KeyHints.sh",
+	"on-click": "$HOME/.config/hypr/scripts/KeyBinds.sh",
 	"on-click-right": "$HOME/.config/hypr/scripts/KeyBinds.sh",
 	"tooltip": true,
-	"tooltip-format": "Left Click: Quick Tips\nRight Click: Keybinds",
+	"tooltip-format": "Click: Keybinds Cheat Sheet (Super + H)",
 },
 
 // Hypridle inhibitor

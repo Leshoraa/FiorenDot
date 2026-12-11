@@ -18,7 +18,7 @@ hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(term), { description = "Open ter
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(files), { description = "file manager" })
 
 -- Features / Extras
-hl.bind(mainMod .. " + H",               hl.dsp.exec_cmd(scriptsDir .. "/KeyHints.sh"),                                         { description = "help / cheat sheet" })
+hl.bind(mainMod .. " + H",               hl.dsp.exec_cmd(scriptsDir .. "/KeyBinds.sh"),                                         { description = "Keybinds cheat sheet" })
 hl.bind(mainMod .. " + ALT + R",         hl.dsp.exec_cmd(scriptsDir .. "/Refresh.sh"),                                          { description = "refresh bar and menus" })
 hl.bind(mainMod .. " + ALT + E",         hl.dsp.exec_cmd(scriptsDir .. "/RofiEmoji.sh"),                                        { description = "emoji menu" })
 hl.bind(mainMod .. " + S",               hl.dsp.exec_cmd(scriptsDir .. "/RofiSearch.sh"),                                       { description = "web search" })
@@ -60,7 +60,7 @@ hl.bind(mainMod .. " + CTRL + B",       hl.dsp.exec_cmd(scriptsDir .. "/WaybarSt
 hl.bind(mainMod .. " + ALT + B",        hl.dsp.exec_cmd(scriptsDir .. "/WaybarLayout.sh"),         { description = "waybar layout menu" })
 
 -- Screen recorder
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(scriptsDir .. "/Recorder.sh"))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(scriptsDir .. "/Recorder.sh"), { description = "Screen recorder" })
 
 -- UserScripts extras
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(UserScripts .. "/RofiBeats.sh"),                { description = "online music" })
@@ -97,7 +97,7 @@ hl.bind(mainMod .. " + SHIFT + E",   hl.dsp.exec_cmd(scriptsDir .. "/Kool_Quick_
 hl.bind(mainMod .. " + CTRL + D",      hl.dsp.layout("removemaster"),   { description = "remove master" })
 hl.bind(mainMod .. " + I",             hl.dsp.layout("addmaster"),      { description = "add master" })
 hl.bind(mainMod .. " + CTRL + Return", hl.dsp.layout("swapwithmaster"), { description = "swap with master" })
-hl.bind("XF86PowerOff",                hl.dsp.exec_cmd(scriptsDir .. "/Wlogout.sh"))
+hl.bind("XF86PowerOff",                hl.dsp.exec_cmd(scriptsDir .. "/Wlogout.sh"), { description = "Power menu" })
 hl.bind(mainMod .. " + SHIFT + I",     hl.dsp.layout("togglesplit"),    { description = "toggle split (dwindle)" })
 hl.bind(mainMod .. " + P",             hl.dsp.window.pseudo(),          { description = "toggle pseudo (dwindle)" })
 hl.bind(mainMod .. " + M",             hl.dsp.layout("splitratio 0.3"), { description = "set split ratio 0.3" })
@@ -195,9 +195,9 @@ end, { description = "focus down" })
 hl.bind(mainMod .. " + Tab",         hl.dsp.exec_cmd(scriptsDir .. "/WorkspaceNav.sh next"), { description = "next workspace" })
 hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.exec_cmd(scriptsDir .. "/WorkspaceNav.sh prev"), { description = "previous workspace" })
 
-hl.bind(mainMod .. " + L",          hl.dsp.exec_cmd("systemctl suspend"))
-hl.bind(mainMod .. " + CTRL + L",   hl.dsp.dpms("off"))
-hl.bind(mainMod .. " + C",          hl.dsp.exec_cmd("codium"))
+hl.bind(mainMod .. " + L",          hl.dsp.exec_cmd("systemctl suspend"), { description = "Suspend system" })
+hl.bind(mainMod .. " + CTRL + L",   hl.dsp.dpms("off"),                   { description = "Turn off display (DPMS)" })
+hl.bind(mainMod .. " + C",          hl.dsp.exec_cmd("codium"),            { description = "Code editor (VSCodium)" })
 
 -- Toggle Touchscreen
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(UserScripts .. "/TouchscreenToggle.sh toggle"), { description = "Toggle Touchscreen" })
